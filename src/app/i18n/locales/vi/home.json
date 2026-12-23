@@ -1,16 +1,15 @@
 {
-  "h1": "Xin chào, tôi là Anna, <span class=\"highlight\">Nhà phát triển Web</span> <br /> và Chuyên gia <span class=\"highlight\">React</span>",
-  "intro": "Tôi thiết kế và xây dựng những ứng dụng web đẹp cho doanh nghiệp trên toàn thế giới. Nếu bạn đang tìm kiếm một chuyên gia chuyên nghiệp, có kỹ năng để cung cấp những giải pháp hiện đại và chức năng mà thực sự nổi bật, tôi là người bạn có thể tin cậy.",
-
+  "h1": "Xin chào, tôi là Anna, <br /> <span class=\"highlight\">kỹ sư</span> <span class=\"highlight\">full-stack</span>",
+  "intro": "Tôi phát triển ứng dụng web bằng TypeScript, React và Node.js. Hiện tôi là lập trình viên chính của Custom Product Builder, ứng dụng Shopify cho phép khách hàng tự tùy chỉnh sản phẩm. Tôi cũng là người xây dựng trợ lý AI cho người bán trong ứng dụng này.",
   "about": {
-    "title": "Những gì <span class=\"highlight\">Tôi làm</span>",
+    "title": "Công việc <span class=\"highlight\">của tôi</span>",
     "p1": {
-      "title": "Phát triển Web",
-      "text": "Tôi tận tâm xây dựng những trang web vượt qua các tiêu chuẩn hiện đại. Tận dụng những công nghệ mới nhất và các phương pháp tốt nhất của ngành, tôi đảm bảo rằng trang web của bạn không chỉ là một hiện diện kỹ thuật số mà còn là một trải nghiệm nhanh chóng, an toàn và thân thiện với người dùng."
+      "title": "Phát triển sản phẩm",
+      "text": "Tôi làm cả frontend lẫn backend: giao diện React, API Node.js và cơ sở dữ liệu. Trong Custom Product Builder, tôi xây dựng trợ lý AI cho người bán, giúp trình chỉnh sửa canvas chạy ổn định trên iPhone và viết phần lớn hệ thống thanh toán Stripe cho các bản tích hợp."
     },
     "p2": {
-      "title": "Ứng dụng Chiến lược Công nghệ",
-      "text": "Trong cách tiếp cận của tôi đối với phát triển web, tôi kết hợp kiến thức học thuật với kinh nghiệm thực tế để có ý thức áp dụng công nghệ từ một bộ kỹ năng đa dạng. Cho dù đó là tận dụng sức mạnh của Next.js cho ứng dụng động, thiết kế giao diện mượt mà với Tailwind CSS, khám phá Astro để tối ưu hóa hiệu suất, hoặc tích hợp Python cho các chức năng backend, tôi đảm bảo rằng dự án của bạn sẽ nhận được một giải pháp tùy chỉnh và hiệu quả."
+      "title": "Kiểm thử",
+      "text": "Tôi viết test song song với code và tự kiểm tra những phần khó trên thiết bị thật. Tôi luôn để sẵn vài chiếc điện thoại bên cạnh cho việc này. Phần lớn trong số 4.900 test tự động của nhóm là do tôi viết, từ unit test với Jest đến test end-to-end với Playwright."
     }
   }
 }

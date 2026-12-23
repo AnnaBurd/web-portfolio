@@ -27,22 +27,22 @@ const homeCopy: Record<
   { title: string; titleLabel: string; description: string }
 > = {
   en: {
-    title: "Anna Burdanova — Web Developer (React, Next.js)",
+    title: "Anna Burdanova · Full-stack Engineer (TypeScript, React, Node.js)",
     titleLabel: "Home",
     description:
-      "Anna Burdanova is a web developer experienced in React.js, Next.js, TypeScript, JavaScript, HTML, CSS, and more.",
+      "Anna Burdanova is a full-stack engineer (TypeScript, React, Node.js) and the main developer of Custom Product Builder, a product configurator app for Shopify.",
   },
   ru: {
-    title: "Анна Бурданова — веб-разработчик (React, Next.js)",
+    title: "Анна Бурданова · fullstack-разработчик (TypeScript, React, Node.js)",
     titleLabel: "Главная",
     description:
-      "Анна Бурданова - веб-разработчик, опытный в React.js, Next.js, TypeScript, JavaScript, HTML, CSS и многом другом.",
+      "Анна Бурданова, fullstack-разработчик на TypeScript, React и Node.js, ведёт основную разработку Custom Product Builder, конструктора товаров для Shopify.",
   },
   vi: {
-    title: "Anna Burdanova — Lập trình viên Web (React, Next.js)",
+    title: "Anna Burdanova · Kỹ sư Full-stack (TypeScript, React, Node.js)",
     titleLabel: "Trang chủ",
     description:
-      "Anna Burdanova là một nhà phát triển web có kinh nghiệm về React.js, Next.js, TypeScript, JavaScript, HTML, CSS và nhiều hơn nữa.",
+      "Anna Burdanova là kỹ sư full-stack dùng TypeScript, React và Node.js, và là lập trình viên chính của Custom Product Builder, ứng dụng Shopify cho phép khách hàng tự tùy chỉnh sản phẩm.",
   },
 };
 
@@ -114,14 +114,16 @@ export default function Layout({ children, params: { lang } }: Props) {
         "@id": `${siteUrl}/#person`,
         name: meta.authorName,
         url: `${siteUrl}/${lang}`,
-        jobTitle: "Web Developer",
+        jobTitle: "Full-stack Engineer",
         knowsAbout: [
-          "React.js",
-          "Next.js",
           "TypeScript",
-          "JavaScript",
-          "HTML",
-          "CSS",
+          "React",
+          "Next.js",
+          "Node.js",
+          "Express",
+          "PostgreSQL",
+          "Playwright",
+          "Jest",
         ],
         sameAs: [github, linkedin],
       },

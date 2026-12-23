@@ -8,6 +8,8 @@ import "./markdown.sass";
 import Image from "next/image";
 
 import { CopyButton } from "./CopyButton";
+import { PostVideo } from "./PostVideo";
+import { externalLinkProps } from "@/app/components/ui/externalLink";
 
 import { fontMono, fontPrimary, fontSecondary } from "@/app/fonts";
 
@@ -33,6 +35,9 @@ const Markdown: React.FC<Props> = ({ children }) => {
       remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
       className={`markdown-body ${fontSecondary.variable} ${fontPrimary.variable} ${fontMono.variable}`}
       components={{
+        a({ node, ...props }) {
+          return <a {...props} {...externalLinkProps(props.href)} />;
+        },
         code(props) {
           const { children, className, node, ref, ...rest } = props;
 
@@ -91,6 +96,10 @@ const Markdown: React.FC<Props> = ({ children }) => {
 
           const alt = props.alt?.replace(/\{.*\}/, "").trim();
 
+          // Short clips are written as images too: ![alt](clip.mp4 "title")
+          if (props.src && /\.(mp4|webm)$/.test(props.src))
+            return <PostVideo src={props.src} label={alt} title={props.title} />;
+
           // Do not use next/image for external images
           if (props.src?.startsWith("http") || !props.src)
             return (
@@ -107,9 +116,12 @@ const Markdown: React.FC<Props> = ({ children }) => {
           return (
             <Image
               src={props.src}
-              alt={alt || "Default alt text"}
+              alt={alt ?? ""}
               width={width ? parseInt(width) : "900"}
               height={height ? parseInt(height) : "600"}
+              // Full-width images: let phones pick a file sized for their
+              // screen instead of the 2x desktop one. Matches the post column.
+              sizes={width ? undefined : "(min-width: 768px) 66vw, 100vw"}
               title={props.title}
             />
           );

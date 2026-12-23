@@ -2,24 +2,21 @@
   "en": "English",
   "ru": "Russian",
   "vi": "Vietnamese",
-
+  "mockupAlt": "Mockup of the {{title}} project",
   "nav": {
     "work": "my work",
-    "lab": "lab",
     "contacts": "get in touch"
   },
-
   "btn": {
     "work": "See my work",
-    "about": "About",
+    "about": "Details",
     "live": "View live",
     "v1": "v1",
     "current": "Current version",
-    "project": "More about project"
+    "project": "More about this project"
   },
-
   "footer": {
-    "title": "Want to <span class=\"highlight\">work? </span>",
-    "text": "If you have an interesting project you'd like to discuss, or just want to say hello, I would be happy to hear from you! You can email me directly at"
+    "title": "Come say <br /> <span class=\"highlight\">hello</span>",
+    "text": "Have a question about one of these projects, or just want to chat? I'd be happy to hear from you. Email me at"
   }
 }

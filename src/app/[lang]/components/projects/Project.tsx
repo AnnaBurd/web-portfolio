@@ -1,10 +1,11 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 
 import ButtonLink from "@/app/components/ui/ButtonLink";
 import { fontSecondary } from "@/app/fonts";
 
 import Dots from "./Dots";
+import LiveCard from "./LiveCard";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 import styles from "./Project.module.css";
@@ -12,6 +13,7 @@ import { ProjectData } from "../../../Model";
 import { Locale } from "@/app/i18n/i18n-config";
 import { getTranslation } from "@/app/i18n/server";
 import Reveal from "@/app/components/ui/Reveal";
+import { keepTogether } from "@/app/typography";
 
 type Props = {
   data: ProjectData;
@@ -20,19 +22,33 @@ type Props = {
 
 const Project: React.FC<Props> = async ({ data, lang }) => {
   const translation = (await getTranslation(lang, "common")).t;
+  const mockupAlt = translation("mockupAlt", {
+    title: data.title,
+    interpolation: { escapeValue: false },
+  });
+  const mockupSizes =
+    "(min-width: 1536px) 600px, (min-width: 1024px) 50vw, 100vw";
+  const mobileMockup =
+    !data.card && data.mobileMockupAsset
+      ? getImageProps({
+          src: data.mobileMockupAsset,
+          alt: mockupAlt,
+          sizes: mockupSizes,
+          quality: 90,
+          fill: true,
+        }).props
+      : undefined;
 
   return (
-    <article className="gap-x  grid py-10 md:grid-cols-2 ">
-      <Reveal className="pointer-events-none ">
+    <article className="gap-x grid w-full py-10 lg:grid-cols-2">
+      <Reveal className="pointer-events-none @container lg:self-end">
         <h4 className="mb-1 text-sm font-medium uppercase tracking-wide opacity-30">
           {data.mainTag}
         </h4>
         <h2
-          className={
-            fontSecondary.className + `  mb-4 font-black leading-tight`
-          }
+          className={`${fontSecondary.className} ${styles.title} mb-4 font-black leading-tight`}
         >
-          {data.title}
+          {keepTogether(data.title)}
         </h2>
         <div className="mb-3 flex flex-wrap gap-2 md:mb-8">
           {data.tags.map((tag) => (
@@ -47,11 +63,11 @@ const Project: React.FC<Props> = async ({ data, lang }) => {
       </Reveal>
 
       <Reveal
-        className="pointer-events-none"
+        className="pointer-events-none lg:self-start"
         options={{ animationRootMargin: "0px" }}
       >
         <p className=" text-[0.95rem] leading-relaxed [text-wrap:balance]  md:max-w-prose md:text-base md:tracking-wide ">
-          {data.introduction}
+          {keepTogether(data.summary ?? data.introduction)}
         </p>
         <div className="pointer-events-auto mt-6 flex flex-wrap items-center gap-4 md:mt-8 ">
           <ButtonLink
@@ -60,20 +76,22 @@ const Project: React.FC<Props> = async ({ data, lang }) => {
           >
             {translation("btn.about")}
           </ButtonLink>
-          <ButtonLink
-            href={data.previewUrl}
-            umamiEvent={`live-site-${data.slug}`}
-            kind="secondary"
-            className={
-              data.currentVersionUrl
-                ? "!px-4"
-                : "min-w-[7.5rem] !px-4 lg:min-w-[9rem]"
-            }
-          >
-            {data.currentVersionUrl
-              ? translation("btn.v1")
-              : translation("btn.live")}
-          </ButtonLink>
+          {data.previewUrl && (
+            <ButtonLink
+              href={data.previewUrl}
+              umamiEvent={`live-site-${data.slug}`}
+              kind="secondary"
+              className={
+                data.currentVersionUrl
+                  ? "!px-4"
+                  : "min-w-[7.5rem] !px-4 lg:min-w-[9rem]"
+              }
+            >
+              {data.currentVersionUrl
+                ? translation("btn.v1")
+                : translation("btn.live")}
+            </ButtonLink>
+          )}
           {data.currentVersionUrl && (
             <ButtonLink
               href={data.currentVersionUrl}
@@ -88,31 +106,48 @@ const Project: React.FC<Props> = async ({ data, lang }) => {
       </Reveal>
 
       <Reveal
-        className=" row-start-2 h-full w-full pb-11 md:col-start-2 md:row-start-1 md:row-end-3  md:place-self-center md:pb-0 "
-        options={{ verticalCenter: true, animationDelay: 0.4 }}
-        // options={{
-        //   verticalCenter: true,
-        //   animationDelay: 0,
-        //   animationRootMargin: "0px",
-        // }}
+        className=" row-start-2 h-full w-full pb-11 lg:col-start-2 lg:row-start-1 lg:row-end-3  lg:place-self-center lg:pb-0 "
+        options={{ verticalCenter: true, animationDelay: 0.15 }}
       >
         <Link
           href={`/${lang}/work/${data.slug}`}
           scroll={true}
-          className={`${styles.preview} group relative block  h-[clamp(16rem,35vh,24rem)]  w-full md:h-[clamp(20rem,70vh,27rem)]  `}
+          className={`${styles.preview} relative block aspect-[5/4] w-full`}
         >
-          <span className=" block h-full  w-full transform-gpu transition-all duration-300 ease-in-out @container before:absolute before:inset-0 before:-z-10 before:bg-[--background-accent] group-hover:-translate-y-2 group-hover:translate-x-2 group-hover:duration-200 group-hover:ease-linear">
-            <span className="@xs:width-[95%]   relative mx-auto block h-full ">
-              <Image
-                src={data.mockupAsset}
-                alt={`A mokup of the ${data.title} project`}
-                // className="@md:![object-position:center_42%]"
-                sizes="(min-width: 768px) 50vw,(min-width: 1536px) 600px,  100vw"
-                style={{ objectFit: "cover", objectPosition: "center 38%" }}
-                quality={100}
-                fill
+          <span
+            className={styles.stage}
+            data-layout={data.card?.layout ?? "static"}
+          >
+            {data.card ? (
+              <LiveCard
+                card={data.card}
+                mockupAsset={data.mockupAsset}
+                alt={mockupAlt}
+                sizes={mockupSizes}
               />
-            </span>
+            ) : (
+              <picture>
+                {mobileMockup && (
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet={mobileMockup.srcSet}
+                    sizes={mobileMockup.sizes}
+                  />
+                )}
+                <Image
+                  src={data.mockupAsset}
+                  alt={mockupAlt}
+                  sizes={mockupSizes}
+                  style={
+                    data.mockupFit === "contain"
+                      ? { objectFit: "contain", objectPosition: "center" }
+                      : { objectFit: "cover", objectPosition: "center 38%" }
+                  }
+                  quality={90}
+                  fill
+                />
+              </picture>
+            )}
           </span>
           <div className="absolute bottom-[-1.5rem] left-[-1.5rem] h-[45%]   min-h-[10rem] text-[rgb(var(--text-rgb))] opacity-30  md:bottom-[-1.8rem] md:left-[-1.9rem]">
             <Dots />

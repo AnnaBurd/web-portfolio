@@ -3,18 +3,24 @@
 
     // Headings ----------------------------
     h2
-        font-size: 1.25rem
+        font-size: 1.4rem
+        line-height: 1.35
         font-weight: 500
-        letter-spacing: 0.025em
-        margin-bottom: 2rem
-        margin-top: 6rem
+        letter-spacing: 0.015em
+        margin-bottom: 1.25rem
+        margin-top: 5rem
 
     h3
-        color: var(--color-btn-active)
-        font-size: 1.05rem
+        // The accent blue, darker so that it reads well on white
+        color: #4f9fcb
+        font-size: 1.1rem
         font-weight: 500
-        margin-bottom: 1rem
-        margin-top: 2.5rem
+        margin-bottom: 0.75rem
+        margin-top: 2.75rem
+
+    // Two headings in a row, e.g. "Key Takeaways" and "Results Achieved"
+    h2 + h3
+        margin-top: 1.5rem
 
     h4
         color: red
@@ -24,7 +30,13 @@
 
     // Paragraphs --------------------------
     p
-        @apply text-base leading-7 tracking-wide mb-6
+        @apply text-base leading-7 mb-5
+        letter-spacing: 0.015em
+        text-wrap: pretty
+
+    // A line that introduces a list stays close to it
+    p:has(+ ul), p:has(+ ol)
+        margin-bottom: 0.75rem
 
     // Blockquotes -------------------------
     blockquote
@@ -32,12 +44,17 @@
         border-inline-start-width: 2px
         padding-inline-start: 0.75rem
         margin-top: 2.5rem
-        margin-bottom: 1.5rem
+        margin-bottom: 1rem
         p
-            text-wrap: balance
+            margin-bottom: 0
+            text-wrap: pretty
             letter-spacing: 0em
             opacity: 0.9
             font-style: italic
+
+    // The first challenge right under its section title
+    h2 + blockquote, h3 + blockquote
+        margin-top: 1.25rem
 
     // Links --------------------------------
     // Note: similar style as for links in src\app\components\ui\Link.module.css
@@ -48,16 +65,26 @@
         font-weight: 500
         text-tracking: -0.025em
         box-shadow: inset 0px -0.5rem var(--color-link-highlight)
-        display: inline-block
-        height: 1.5em
-        transform: translateY(-0.031em) !important
+        // Long links wrap with the text and keep the highlight on every line
+        -webkit-box-decoration-break: clone
+        box-decoration-break: clone
         &:hover
             box-shadow: inset 0 -1.2rem var(--color-link-highlight)
 
     // Images -------------------------------
     img
         margin: 0 auto // center images in paragraphs
-        padding-bottom: 0.5rem
+
+    p:has(> img), p:has(> video)
+        margin-top: 1.75rem
+        margin-bottom: 1.75rem
+
+    // Clips of a white app UI: a light frame so they don't melt into the page
+    video
+        display: block
+        border: 1px solid rgb(0 0 0 / 0.08)
+        border-radius: 6px
+        box-shadow: 0 4px 16px rgb(0 0 0 / 0.08)
 
     // Multiple images in a single paragraph
     p:has(img:not(:only-child))
@@ -107,8 +134,13 @@
     // Lists --------------------------------
 
     ol, ul
+        margin-bottom: 1.5rem
         li
-            margin-bottom: 1rem
+            // Same text as in paragraphs
+            line-height: 1.75
+            letter-spacing: 0.015em
+            text-wrap: pretty
+            margin-bottom: 0.65rem
 
     // Multiple levels of lists
     ul ol, ol ul
@@ -139,45 +171,52 @@
         // border-spacing: 0
         width: 100%
         font-size: 0.9em
-        border-top-left-radius: 0.5rem
-        border-top-right-radius: 0.5rem
-        overflow: hidden
+        line-height: 1.6
+        margin-bottom: 2rem
 
         // Table heading styles
         th
-            font-weight: bold
-            background-color: var(--background-accent)
+            font-weight: 500
+            text-align: left
+            opacity: 0.6
 
         th, td
-            padding: 0.5em 1em
+            padding: 0.7em 1em 0.7em 0
 
-        // Draw table borders
-        td
-            border-right: 1px solid #dddddd,
-            border-left: 1px solid #dddddd
-
-        td:first-of-type
-            border-right: 1px solid var(--color-btn)
-
+        // Thin lines between rows only
         tr
-            border-bottom: 1px solid #dddddd
+            border-bottom: 1px solid #e5e7eb
 
-        tr:last-of-type
+        thead tr
             border-bottom: 1px solid var(--color-btn)
+
+        // Tech stack tables (badges in the first column) need no visible
+        // headings, they stay for screen readers
+        &:has(td img) thead
+            position: absolute
+            width: 1px
+            height: 1px
+            overflow: hidden
+            clip-path: inset(50%)
+            white-space: nowrap
 
         // Style table cells with image badges
         td:has(img)
-            padding: 0em 1em
+            padding: 0em 1.5em 0em 0
             text-align: left !important
             text-align: left
             a
                 width: fit-content
-                height: 1.8em
+                height: auto
                 display: flex
                 align-items: center
             img
+                // Keep the badge's proportions in narrow columns
                 width: auto
-                height: 100%
+                max-width: none
+                height: 1.25rem
+                margin: 0
+                padding: 0
                 border-radius: 0.1rem
 
     // Footnotes ----------------------------
@@ -192,7 +231,7 @@
     // TODO: after used
 
     // Inline code
-    p code
+    p code, li code, td code
         display: inline-block
         background-color: var(--background-accent)
         font-family: var(--font-primary)

@@ -4,6 +4,7 @@ import { getTranslation } from "../../i18n/server";
 import SmilingFace from "../smiling-face/SmilingFace";
 import { email } from "../contacts/Contacts";
 import Link from "../ui/Link";
+import { keepTogether } from "../../typography";
 import Reveal from "../ui/Reveal";
 
 type Props = {
@@ -22,7 +23,7 @@ const Footer: React.FC<Props> = async ({ lang }) => {
             <h2
               className={
                 fontSecondary.className +
-                `  mb-4  font-black leading-tight max-[500px]:w-4/5`
+                `  mb-4  font-black leading-tight`
               }
             >
               <span
@@ -43,7 +44,7 @@ const Footer: React.FC<Props> = async ({ lang }) => {
           </Reveal>
           <Reveal className="flex-1 " options={{ animationDelay: 0.4 }}>
             <p className="pt-8 text-[0.95rem] leading-relaxed [text-wrap:balance]  md:max-w-prose md:text-base md:tracking-wide ">
-              {translation("footer.text")}
+              {keepTogether(translation("footer.text"))}
               <Link
                 href={`mailto:${email}`}
                 umamiEvent="contact-email"

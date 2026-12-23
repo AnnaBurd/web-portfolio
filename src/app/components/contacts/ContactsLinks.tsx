@@ -1,4 +1,5 @@
 import Magnetic from "../ui/Magnetic";
+import { externalLinkProps } from "../ui/externalLink";
 import contacts from "./Contacts";
 
 const ContactsLinks = () => {
@@ -6,6 +7,7 @@ const ContactsLinks = () => {
     <a
       key={contact.key}
       href={contact.href}
+      {...externalLinkProps(contact.href)}
       data-umami-event={contact.event}
       className="transition-all duration-150 ease-in-out hover:text-[--color-btn-active]"
     >

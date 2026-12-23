@@ -1,8 +1,19 @@
 {
-  "title": "Dự án nổi bật",
+  "title": "Chi tiết dự án",
   "links": {
-    "github": "kho GitHub",
-    "live": "thăm trang web thực tế"
+    "github": "mã nguồn trên github",
+    "v1": "v1",
+    "live": "xem trang web",
+    "liveShort": "trang web",
+    "landing": "xem trang giới thiệu",
+    "landingShort": "trang giới thiệu",
+    "playStore": "google play"
   },
-  "lastUpdate": "Cập nhật lần cuối"
+  "lastUpdate": "Cập nhật lần cuối",
+  "storeSoon": {
+    "title": "Sắp có trên Google Play",
+    "text": "{{title}} vẫn đang được phát triển. Tôi đang tìm các gia đình dùng điện thoại Android để chơi thử trước khi ra mắt. Bạn có muốn tham gia không?",
+    "cta": "Đăng ký chơi thử",
+    "close": "Đóng"
+  }
 }

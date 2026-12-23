@@ -4,7 +4,7 @@ import { siteMeta, siteUrl } from "@/app/seo";
 import { getProjectData, getProjectsData } from "@/scripts/getProjectsData";
 import { loadOgFonts } from "@/app/_og/fonts";
 
-export const alt = "Project — Anna Burdanova portfolio";
+export const alt = "Project · Anna Burdanova portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

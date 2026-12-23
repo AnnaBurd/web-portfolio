@@ -1,8 +1,8 @@
 "use client";
 
-import { useWindowSize } from "@/app/hooks/useWindowSize";
+import { useMediaQuery } from "@/app/hooks/useMediaQuery";
 import { cubicBezier, motion, useAnimation, useInView } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Props = {
   children: React.ReactNode;
@@ -31,9 +31,16 @@ const Reveal: React.FC<Props> = ({
 }) => {
   const { verticalCenter, revealHighlight } = { ...defaultOptions, ...options };
 
-  const windowSize = useWindowSize();
+  // Starts as `true` on purpose: the first observation then uses the mobile
+  // "0px" margin, so anything already on screen at load is revealed. The
+  // desktop "-200px" margin would otherwise never reveal content near the top
+  // of the page.
+  const isMobile = useMediaQuery("(max-width: 768px)", true);
 
-  const isMobile = windowSize.width <= 768;
+  // Keep the element on its own GPU layer only while it animates. A permanent
+  // will-change on every revealed block holds dozens of layers in memory,
+  // which makes scrolling heavier on phones.
+  const [isAnimating, setIsAnimating] = useState(true);
 
   const ref = useRef<HTMLDivElement>(null);
 
@@ -92,15 +99,20 @@ const Reveal: React.FC<Props> = ({
       ref={ref}
     >
       <motion.div
-        className={
-          verticalCenter
-            ? "flex h-full w-full flex-col items-center justify-center will-change-transform " +
-                containerClassName || ""
-            : "will-change-transform " + containerClassName || ""
-        }
+        className={[
+          verticalCenter &&
+            "flex h-full w-full flex-col items-center justify-center",
+          isAnimating && "will-change-transform",
+          containerClassName,
+        ]
+          .filter(Boolean)
+          .join(" ")}
         variants={variants}
         initial="initial"
         animate={animationControls}
+        onAnimationComplete={(definition) => {
+          if (definition === "visible") setIsAnimating(false);
+        }}
       >
         {children}
       </motion.div>

@@ -1,3 +1,31 @@
+.projects:global(.wrapper) {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .projects:global(.wrapper) {
+    gap: clamp(6rem, 14vh, 11rem);
+    padding-block: clamp(6rem, 14vh, 11rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects:global(.wrapper) {
+    gap: clamp(7rem, 40svh - 12rem, 14rem);
+    padding-block: clamp(7rem, 16svh, 10rem) clamp(8rem, 20svh, 13rem);
+  }
+}
+
+.title {
+  font-size: clamp(1.5rem, 9.35cqw, 3.35rem);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
 /* On hover animations of the project link arrow */
 .arrow {
   padding: 1rem;
@@ -26,4 +54,214 @@
 .preview:hover .arrow-icon {
   transform: translateX(0rem) scale3d(1, 1, 1);
   transition: all 0.3s 0.1s ease-in-out;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--background-accent);
+  container-type: inline-size;
+}
+.stage[data-layout="translator"] {
+  background-color: #dedff6;
+  background-image: radial-gradient(#696cb331 1px, transparent 1.2px);
+  background-size: 4% 5%;
+}
+.stage[data-layout="translator"] .detail {
+  width: 80%;
+  aspect-ratio: 464/248;
+  top: 6%;
+}
+.stage[data-layout="translator"] .detail img {
+  /* Isolate the welcome panel from the layered case-study artwork. */
+  width: 129.31% !important;
+  height: auto !important;
+  max-width: none;
+  transform: translate(-4.5%, -19%);
+}
+.stage[data-layout="translator"] .screen {
+  width: 82%;
+  bottom: 10%;
+}
+.stage[data-layout="overlay"] {
+  background: radial-gradient(ellipse, #fff8df 25%, #ffe8af);
+}
+.stage[data-layout="worksheet"] {
+  background-color: #dceae5;
+  background-image:
+    linear-gradient(#628a801c 1px, transparent 1px),
+    linear-gradient(90deg, #628a801c 1px, transparent 1px);
+  background-size: 6.25% 7.8125%;
+}
+.stage[data-layout="property"] {
+  background: #efe0cc;
+}
+.stage[data-layout="lab"] {
+  background: linear-gradient(125deg, #dce2fa, #bce8df);
+}
+.stage[data-layout="logs"] {
+  background: #d5e1f2;
+}
+
+.detail,
+.screen {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 1.2cqw;
+  box-shadow:
+    0 3cqw 6cqw -2cqw #19243d42,
+    0 0 0 1px #19243d12;
+}
+.screen {
+  left: 6%;
+  bottom: 8%;
+}
+.detail {
+  width: 74%;
+  right: 6%;
+  top: 8%;
+  aspect-ratio: 1.6;
+}
+.stage[data-layout="worksheet"] .screen {
+  left: 22%;
+  bottom: auto;
+  top: 7.3%;
+  width: 75%;
+}
+.stage[data-layout="worksheet"] .detail {
+  left: 3%;
+  top: 28%;
+  width: 18%;
+  aspect-ratio: 0.48;
+  z-index: 1;
+  border-radius: 2.8cqw;
+  rotate: -5deg;
+}
+.stage[data-layout="worksheet"] .detail img {
+  object-fit: cover;
+  /* Center handset in the three-phone image. */
+  transform: scale(1.08) translateY(1.25%);
+}
+.stage[data-layout="property"] .detail {
+  aspect-ratio: 1.2;
+  rotate: 5deg;
+}
+.stage[data-layout="property"] .detail img {
+  max-width: none;
+  width: 218% !important;
+  height: auto !important;
+  transform: translate(-44%, -5.3%);
+}
+.stage[data-layout="property"] .screen {
+  width: 73%;
+}
+.stage[data-layout="lab"] .detail {
+  left: 6%;
+  width: 76%;
+  top: 6%;
+  aspect-ratio: 1.75;
+}
+.stage[data-layout="lab"] .detail img {
+  object-fit: cover;
+  object-position: top;
+}
+.stage[data-layout="lab"] .screen {
+  left: auto;
+  right: 6%;
+  width: 69%;
+}
+.stage[data-layout="logs"] .detail {
+  width: 62%;
+  right: 5%;
+  top: 7%;
+  aspect-ratio: 1.18;
+}
+.stage[data-layout="logs"] .detail img {
+  transform: scale(1.13);
+}
+.stage[data-layout="logs"] .screen {
+  width: 56%;
+  left: 5%;
+  bottom: 7%;
+}
+
+.stage > picture {
+  display: block;
+  height: 100%;
+}
+
+.phones {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+.game {
+  position: absolute;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phones img,
+  .game {
+    transition:
+      transform 600ms cubic-bezier(0.2, 0.8, 0.25, 1),
+      box-shadow 400ms;
+  }
+  .preview:is(:hover, :focus-visible) .phones img {
+    transform: scale(1.055);
+  }
+  .preview:is(:hover, :focus-visible) .game {
+    transform: translateY(-1cqw) scale(1.17);
+    box-shadow:
+      0 0 0 0.95cqw #242427,
+      0 2.8cqw 4cqw #54250866;
+  }
+  .phones::before,
+  .phones::after {
+    content: "";
+    position: absolute;
+    width: 6cqw;
+    aspect-ratio: 1;
+    background: #ffae1b;
+    clip-path: polygon(
+      50% 0,
+      62% 37%,
+      100% 50%,
+      62% 63%,
+      50% 100%,
+      38% 63%,
+      0 50%,
+      38% 37%
+    );
+    transform: scale(0) rotate(-50deg);
+    transition: transform 350ms ease-out;
+  }
+  .phones::before {
+    left: 14%;
+    top: 7%;
+  }
+  .phones::after {
+    right: 10%;
+    bottom: 5%;
+  }
+  .preview:is(:hover, :focus-visible) .phones::before,
+  .preview:is(:hover, :focus-visible) .phones::after {
+    transform: scale(1) rotate(10deg);
+    transition-delay: 150ms;
+  }
+
+  .stage > picture,
+  .screen,
+  .detail {
+    transition: transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .preview:is(:hover, :focus-visible) :is(.screen, .stage > picture) {
+    transform: translateY(-2cqw) scale(1.025);
+  }
+  .preview:is(:hover, :focus-visible) .detail {
+    transform: translateY(1cqw);
+  }
 }

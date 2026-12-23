@@ -2,6 +2,7 @@ import Reveal from "@/app/components/ui/Reveal";
 import { fontSecondary } from "@/app/fonts";
 import { Locale } from "@/app/i18n/i18n-config";
 import { getTranslation } from "@/app/i18n/server";
+import { keepTogether } from "@/app/typography";
 
 type Props = {
   lang: Locale;
@@ -12,7 +13,7 @@ const About: React.FC<Props> = async ({ lang }) => {
 
   return (
     <section className="wrapper ">
-      <div className="gap-x flex flex-col items-start md:flex-row">
+      <div className="gap-x flex flex-col items-start lg:flex-row">
         <Reveal className="flex-1 " options={{ revealHighlight: true }}>
           <h2
             className={
@@ -35,7 +36,7 @@ const About: React.FC<Props> = async ({ lang }) => {
             </h3>
 
             <p className="mb-2 text-[0.95rem] leading-relaxed [text-wrap:balance]  md:max-w-prose md:text-base md:tracking-wide ">
-              {translation("about.p1.text")}
+              {keepTogether(translation("about.p1.text"))}
             </p>
           </Reveal>
 
@@ -44,7 +45,7 @@ const About: React.FC<Props> = async ({ lang }) => {
               {translation("about.p2.title")}
             </h3>
             <p className="mb-2  text-[0.95rem] leading-relaxed [text-wrap:balance]  md:max-w-prose md:text-base md:tracking-wide ">
-              {translation("about.p2.text")}
+              {keepTogether(translation("about.p2.text"))}
             </p>
           </Reveal>
         </div>

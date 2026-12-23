@@ -3,7 +3,7 @@ import { Locale, locales } from "../i18n/i18n-config";
 import { siteMeta, siteUrl } from "../seo";
 import { loadOgFonts } from "../_og/fonts";
 
-export const alt = "Anna Burdanova — web developer portfolio";
+export const alt = "Anna Burdanova · full-stack engineer portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,9 +17,9 @@ export const dynamicParams = false;
 
 // Localized role line shown under the author name.
 const role: Record<Locale, string> = {
-  en: "Web Developer",
-  ru: "Веб-разработчик",
-  vi: "Lập trình viên Web",
+  en: "Full-stack Engineer",
+  ru: "Fullstack-разработчик",
+  vi: "Kỹ sư Full-stack",
 };
 
 export default async function Image({

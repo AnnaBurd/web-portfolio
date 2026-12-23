@@ -32,7 +32,7 @@ export const siteMeta: Record<
     locale: "ru_RU",
   },
   vi: {
-    siteName: "Hồ sơ của Anna",
+    siteName: "Portfolio của Anna",
     authorName: "Anna Burdanova",
     locale: "vi_VN",
   },

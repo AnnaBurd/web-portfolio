@@ -2,6 +2,7 @@ import { Locale } from "@/app/i18n/i18n-config";
 import { motion, useCycle } from "framer-motion";
 import { useRef } from "react";
 import Link from "../ui/Link";
+import { externalLinkProps } from "../ui/externalLink";
 import contacts from "../contacts/Contacts";
 
 type Props = {
@@ -152,6 +153,7 @@ const MobileNavbar: React.FC<Props> = ({ lang, links }) => {
               key={contact.key}
               variants={linkVariants}
               href={contact.href}
+              {...externalLinkProps(contact.href)}
               data-umami-event={contact.event}
               whileHover={{ color: "var(--color-btn-active)" }}
               whileTap={{ scale: 0.95 }}

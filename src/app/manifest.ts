@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: meta.siteName,
     short_name: "Portfolio",
-    description: `${meta.authorName} — web developer portfolio.`,
+    description: `${meta.authorName}, full-stack engineer portfolio.`,
     start_url: `/${defaultLocale}`,
     display: "standalone",
     background_color: "#ffffff",

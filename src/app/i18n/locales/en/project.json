@@ -1,8 +1,19 @@
 {
-  "title": "project showcase",
+  "title": "case study",
   "links": {
     "github": "github repo",
-    "live": "visit live site"
+    "v1": "v1",
+    "live": "live site",
+    "liveShort": "live site",
+    "landing": "landing page",
+    "landingShort": "landing",
+    "playStore": "google play"
   },
-  "lastUpdate": "Last updated"
+  "lastUpdate": "Last updated",
+  "storeSoon": {
+    "title": "Coming soon to Google Play",
+    "text": "{{title}} is still in development. I'm looking for families with Android phones to try it before the release. Would you like to join the playtest?",
+    "cta": "Join the playtest",
+    "close": "Close"
+  }
 }

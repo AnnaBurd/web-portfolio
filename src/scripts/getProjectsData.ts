@@ -42,7 +42,7 @@ export const getProjectsData = (lang: Locale) => {
     };
   });
 
-  return projects;
+  return projects.sort((a, b) => a.order - b.order);
 };
 
 export const getProjectData = (slug: string, lang: Locale) => {
