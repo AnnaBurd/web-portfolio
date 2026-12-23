@@ -15,10 +15,11 @@ import { getTranslation } from "@/app/i18n/server";
 import Reveal from "@/app/components/ui/Reveal";
 
 type Props = {
-  params: { slug: string; lang: Locale };
+  params: Promise<{ slug: string; lang: Locale }>;
 };
 
-const ProjectPage: React.FC<Props> = async ({ params }) => {
+export default async function ProjectPage(props: Props) {
+  const params = await props.params;
   const projectData = getProjectData(params.slug, params.lang);
 
   const translation = (await getTranslation(params.lang, "project")).t;
@@ -195,6 +196,4 @@ const ProjectPage: React.FC<Props> = async ({ params }) => {
       </div>
     </article>
   );
-};
-
-export default ProjectPage;
+}

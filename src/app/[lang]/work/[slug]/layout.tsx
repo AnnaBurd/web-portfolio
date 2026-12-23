@@ -13,9 +13,9 @@ import type { Metadata } from "next";
 export async function generateStaticParams({
   params: { lang },
 }: {
-  params: { lang: Locale };
+  params: { lang: string };
 }) {
-  const projects = getProjectsData(lang);
+  const projects = getProjectsData(lang as Locale);
 
   // return [{ slug: "project-0" }, { slug: "project-1" }];
   return projects.map((project) => ({ slug: project.slug }));
@@ -27,8 +27,10 @@ export const dynamicParams = false;
 // Metadata for the page — derived dynamically from each project's frontmatter
 // so it stays correct per-locale and per-project without hardcoded branches.
 export async function generateMetadata({
-  params: { lang, slug },
+  params,
 }: Props): Promise<Metadata> {
+  const { lang: langParam, slug } = await params;
+  const lang = langParam as Locale;
   const { frontmatterData } = getProjectData(slug, lang);
   const meta = siteMeta[lang] ?? siteMeta.en;
 
@@ -62,14 +64,18 @@ export async function generateMetadata({
 }
 
 type Props = {
-  params: {
-    lang: Locale;
+  // Next types layout params as strings; dynamicParams = false limits them to
+  // the values from generateStaticParams, so the casts below are safe.
+  params: Promise<{
+    lang: string;
     slug: string;
-  };
+  }>;
   children: React.ReactNode;
 };
 
-export default function Layout({ children, params: { lang, slug } }: Props) {
+export default async function Layout({ children, params }: Props) {
+  const { lang: langParam, slug } = await params;
+  const lang = langParam as Locale;
   const { frontmatterData } = getProjectData(slug, lang);
   const meta = siteMeta[lang] ?? siteMeta.en;
   const path = `/work/${slug}`;

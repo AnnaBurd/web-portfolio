@@ -9,6 +9,8 @@ const Logo = () => {
   const isHome = homePathRe.test(usePathname() ?? "");
 
   return (
+    // A full page load on purpose: the middleware sends "/" to the visitor's locale
+    // eslint-disable-next-line @next/next/no-html-link-for-pages
     <a
       href="/"
       aria-current={isHome ? "page" : undefined}

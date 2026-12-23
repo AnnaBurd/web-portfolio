@@ -48,8 +48,9 @@ const homeCopy: Record<
 
 // Metadata for the page
 export async function generateMetadata({
-  params: { lang },
+  params,
 }: Props): Promise<Metadata> {
+  const lang = (await params).lang as Locale;
   const copy = homeCopy[lang] ?? homeCopy.en;
   const meta = siteMeta[lang] ?? siteMeta.en;
 
@@ -97,13 +98,16 @@ export async function generateMetadata({
 }
 
 type Props = {
-  params: {
-    lang: Locale;
-  };
+  // Next types layout params as strings; dynamicParams = false limits them to
+  // the values from generateStaticParams, so the casts below are safe.
+  params: Promise<{
+    lang: string;
+  }>;
   children: React.ReactNode;
 };
 
-export default function Layout({ children, params: { lang } }: Props) {
+export default async function Layout({ children, params }: Props) {
+  const lang = (await params).lang as Locale;
   const meta = siteMeta[lang] ?? siteMeta.en;
 
   const jsonLd = {

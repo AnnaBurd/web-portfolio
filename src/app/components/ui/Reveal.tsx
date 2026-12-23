@@ -1,7 +1,13 @@
 "use client";
 
 import { useMediaQuery } from "@/app/hooks/useMediaQuery";
-import { cubicBezier, motion, useAnimation, useInView } from "framer-motion";
+import {
+  cubicBezier,
+  motion,
+  useAnimation,
+  useInView,
+  type UseInViewOptions,
+} from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 type Props = {
@@ -12,7 +18,7 @@ type Props = {
     verticalCenter?: boolean;
     revealHighlight?: boolean;
     animationDelay?: number;
-    animationRootMargin?: string;
+    animationRootMargin?: UseInViewOptions["margin"];
   };
 };
 
@@ -20,7 +26,7 @@ const defaultOptions = {
   verticalCenter: false,
   revealHighlight: false,
   animationDelay: 0,
-  animationRootMargin: "-200px",
+  animationRootMargin: "-200px" as UseInViewOptions["margin"],
 };
 
 const Reveal: React.FC<Props> = ({

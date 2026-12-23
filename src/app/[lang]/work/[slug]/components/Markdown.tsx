@@ -96,16 +96,19 @@ const Markdown: React.FC<Props> = ({ children }) => {
 
           const alt = props.alt?.replace(/\{.*\}/, "").trim();
 
+          // React 19 types img src as string | Blob; markdown only gives strings
+          const src = typeof props.src === "string" ? props.src : undefined;
+
           // Short clips are written as images too: ![alt](clip.mp4 "title")
-          if (props.src && /\.(mp4|webm)$/.test(props.src))
-            return <PostVideo src={props.src} label={alt} title={props.title} />;
+          if (src && /\.(mp4|webm)$/.test(src))
+            return <PostVideo src={src} label={alt} title={props.title} />;
 
           // Do not use next/image for external images
-          if (props.src?.startsWith("http") || !props.src)
+          if (src?.startsWith("http") || !src)
             return (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={props.src}
+                src={src}
                 alt={alt}
                 width={width || "100%"}
                 height={height || "100%"}
@@ -115,7 +118,7 @@ const Markdown: React.FC<Props> = ({ children }) => {
           // Use Next <Image /> to optimize image size
           return (
             <Image
-              src={props.src}
+              src={src}
               alt={alt ?? ""}
               width={width ? parseInt(width) : "900"}
               height={height ? parseInt(height) : "600"}

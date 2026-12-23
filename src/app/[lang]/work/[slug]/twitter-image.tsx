@@ -6,5 +6,8 @@ export {
   size,
   contentType,
   generateStaticParams,
-  dynamicParams,
 } from "./opengraph-image";
+
+// Segment config has to be declared here: Next reads it statically and
+// ignores a re-exported value.
+export const dynamicParams = false;

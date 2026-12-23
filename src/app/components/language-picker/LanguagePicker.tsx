@@ -82,7 +82,12 @@ export default function LanguagePicker({ currentLang }: Props) {
         leaveFrom="transform opacity-100 scale-100"
         leaveTo="transform opacity-0 scale-95"
       >
-        <Menu.Items className="absolute right-0 mt-1 w-max origin-top-right  bg-[--background-accent] shadow-lg ring-1 ring-black/5 focus:outline-none">
+        {/* Not modal: Headless UI 2 would otherwise lock page scroll while the
+            menu is open, which v1 did not do */}
+        <Menu.Items
+          modal={false}
+          className="absolute right-0 mt-1 w-max origin-top-right  bg-[--background-accent] shadow-lg ring-1 ring-black/5 focus:outline-none"
+        >
           {locales.map((locale) => (
             <Menu.Item key={locale}>
               {({ active }) => (

@@ -4,10 +4,11 @@ import About from "./components/About";
 import { Locale } from "../i18n/i18n-config";
 
 type Props = {
-  params: { lang: Locale };
+  params: Promise<{ lang: Locale }>;
 };
 
-export default async function Home({ params: { lang } }: Props) {
+export default async function Home({ params }: Props) {
+  const { lang } = await params;
   return (
     <main>
       <Hero lang={lang} />
