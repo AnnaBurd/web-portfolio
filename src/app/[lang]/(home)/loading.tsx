@@ -1,5 +1,9 @@
 type Props = {};
 
+// Shown while a page loads during in-app navigation. It sits here and in
+// work/[slug], not in [lang]: a loading boundary above [...not-found] makes
+// Next stream unknown paths with status 200 instead of 404.
+
 // TODO: check if on top of the page, if not, show different loading animation??
 
 const Loading: React.FC<Props> = () => {

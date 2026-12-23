@@ -1,7 +1,7 @@
-import Hero from "./components/hero/Hero";
-import Projects from "./components/projects/Projects";
-import About from "./components/About";
-import { Locale } from "../i18n/i18n-config";
+import Hero from "../components/hero/Hero";
+import Projects from "../components/projects/Projects";
+import About from "../components/About";
+import { Locale } from "../../i18n/i18n-config";
 
 type Props = {
   params: Promise<{ lang: Locale }>;
