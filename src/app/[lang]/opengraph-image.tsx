@@ -1,6 +1,7 @@
+import fs from "fs";
+import path from "path";
 import { ImageResponse } from "next/og";
 import { Locale, locales } from "../i18n/i18n-config";
-import { siteMeta, siteUrl } from "../seo";
 import { loadOgFonts } from "../_og/fonts";
 
 export const alt = "Anna Burdanova · full-stack engineer portfolio";
@@ -15,74 +16,143 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-// Localized role line shown under the author name.
-const role: Record<Locale, string> = {
-  en: "Full-stack Engineer",
-  ru: "Fullstack-разработчик",
-  vi: "Kỹ sư Full-stack",
+// Colors from globals.css (satori can't read CSS variables)
+const text = "#231f20";
+const panel = "#e3f2fb";
+const highlight = "#ffea82";
+
+type Line = { words: string[]; highlighted?: boolean };
+
+// The home page h1, split by hand to leave room for the phone. The font size
+// is the largest one that keeps the longest line clear of it.
+const heading: Record<Locale, { fontSize: number; lines: Line[] }> = {
+  en: {
+    fontSize: 108,
+    lines: [
+      { words: ["Hi, I'm Anna,"] },
+      { words: ["Full-stack"], highlighted: true },
+      { words: ["Engineer"], highlighted: true },
+    ],
+  },
+  ru: {
+    fontSize: 86,
+    lines: [
+      { words: ["Привет, я Анна,"] },
+      { words: ["fullstack-"], highlighted: true },
+      { words: ["разработчик"], highlighted: true },
+    ],
+  },
+  vi: {
+    fontSize: 88,
+    lines: [
+      { words: ["Xin chào,"] },
+      { words: ["tôi là Anna,"] },
+      { words: ["kỹ sư", "full-stack"], highlighted: true },
+    ],
+  },
 };
+
+// Vở ô ly on a phone, cut from public/images/work/vo-o-ly/word-phones.webp
+const phoneSize = { width: 290, height: 538 };
+const loadPhone = () =>
+  `data:image/png;base64,${fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "_og", "home-phone.png"),
+    "base64",
+  )}`;
 
 export default async function Image({
   params: { lang },
 }: {
   params: { lang: Locale };
 }) {
-  const meta = siteMeta[lang] ?? siteMeta.en;
+  const { fontSize, lines } = heading[lang] ?? heading.en;
   const fonts = loadOgFonts();
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        padding: 24,
+        background: "#fff",
+        color: text,
+        fontFamily: "Roboto",
+      }}
+    >
       <div
         style={{
-          width: "100%",
-          height: "100%",
+          flex: 1,
+          position: "relative",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          padding: "80px",
-          background:
-            "linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%)",
-          color: "#f8fafc",
-          fontFamily: "Roboto",
+          paddingLeft: 52,
+          overflow: "hidden",
+          background: panel,
         }}
       >
         <div
           style={{
-            fontSize: 30,
-            letterSpacing: 6,
-            textTransform: "uppercase",
-            color: "#94a3b8",
-            marginBottom: 24,
+            display: "flex",
+            flexDirection: "column",
+            fontFamily: "Playfair Display",
+            fontWeight: 900,
+            fontSize,
+            lineHeight: 1.14,
+            letterSpacing: "0.005em",
+            whiteSpace: "nowrap",
           }}
         >
-          {role[lang] ?? role.en}
+          {lines.map(({ words, highlighted }) => (
+            <div
+              key={words[0]}
+              style={{ display: "flex", gap: fontSize * 0.24 }}
+            >
+              {words.map((word) => (
+                <div
+                  key={word}
+                  style={{ display: "flex", position: "relative" }}
+                >
+                  {highlighted && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "56%",
+                        bottom: "8%",
+                        left: fontSize * 0.05,
+                        right: fontSize * -0.09,
+                        background: highlight,
+                      }}
+                    />
+                  )}
+                  <div
+                    style={{
+                      position: "relative",
+                      // Thickens Playfair's hairlines, which fade away when
+                      // the image is shown about 360px wide (LinkedIn)
+                      WebkitTextStroke: `${fontSize * 0.018}px ${text}`,
+                    }}
+                  >
+                    {word}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
-        <div style={{ fontSize: 110, fontWeight: 700, lineHeight: 1.05 }}>
-          {meta.authorName}
+        <div style={{ marginTop: 30, fontSize: 46, fontWeight: 700 }}>
+          TypeScript, React, Node.js
         </div>
-        <div
-          style={{
-            fontSize: 34,
-            color: "#cbd5e1",
-            marginTop: 36,
-            maxWidth: 880,
-          }}
-        >
-          React · Next.js · TypeScript
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            bottom: 64,
-            left: 80,
-            fontSize: 28,
-            color: "#64748b",
-          }}
-        >
-          {siteUrl.replace(/^https?:\/\//, "")}
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={loadPhone()}
+          alt=""
+          {...phoneSize}
+          style={{ position: "absolute", right: 52, bottom: 0 }}
+        />
       </div>
-    ),
+    </div>,
     { ...size, fonts },
   );
 }
