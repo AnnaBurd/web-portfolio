@@ -2,6 +2,7 @@
 title: "Web3 Hash Lab"
 introduction: "Ghi chú tương tác về cách hoạt động của blockchain, mật mã học và điện toán lượng tử. Mỗi ý tưởng đều được minh họa bằng một demo riêng."
 summary: "Ghi chú tương tác về cách hoạt động của blockchain, mật mã học và điện toán lượng tử. Mỗi ý tưởng đều được minh họa bằng một demo riêng."
+seoTitle: "Web3 Hash Lab: demo tương tác về blockchain"
 mainTag: dự án cá nhân
 tags:
   - Tương tác

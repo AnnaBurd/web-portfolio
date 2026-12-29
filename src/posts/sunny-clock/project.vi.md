@@ -3,6 +3,8 @@ title: "Sunny Clock"
 introduction: "Trò chơi Android không cần mạng, giúp trẻ học xem và chỉnh đồng hồ kim. Làm bằng Godot 4, với mười một màn chơi và một màn thưởng, nhân vật chuyển động và một câu chuyện xuyên suốt."
 summary: "Trò chơi Android không cần mạng, giúp trẻ học xem và chỉnh đồng hồ kim. Làm bằng Godot 4, với mười một màn chơi và một màn thưởng, nhân vật chuyển động và một câu chuyện xuyên suốt."
 previewUrl: https://sunnyclock.annaburd.me/vi/
+seoTitle: "Sunny Clock: game giáo dục làm bằng Godot 4"
+seoDescription: "Trò chơi Android không cần mạng, giúp trẻ học xem và chỉnh đồng hồ kim. Làm bằng Godot 4, có mười một màn chơi, một màn thưởng và một câu chuyện xuyên suốt."
 mainTag: dự án cá nhân
 tags:
   - Godot 4

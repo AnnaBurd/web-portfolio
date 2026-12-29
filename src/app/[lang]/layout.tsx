@@ -42,7 +42,7 @@ const homeCopy: Record<
     title: "Anna Burdanova · Kỹ sư Full-stack (TypeScript, React, Node.js)",
     titleLabel: "Trang chủ",
     description:
-      "Anna Burdanova là kỹ sư full-stack dùng TypeScript, React và Node.js, và là lập trình viên chính của Custom Product Builder, ứng dụng Shopify cho phép khách hàng tự tùy chỉnh sản phẩm.",
+      "Anna Burdanova là kỹ sư full-stack (TypeScript, React, Node.js), lập trình viên chính của Custom Product Builder, ứng dụng tùy chỉnh sản phẩm cho Shopify.",
   },
 };
 
@@ -64,15 +64,6 @@ export async function generateMetadata({
     applicationName: meta.siteName,
     authors: [{ name: meta.authorName, url: siteUrl }],
     creator: meta.authorName,
-    keywords: [
-      meta.authorName,
-      "web developer",
-      "frontend developer",
-      "React",
-      "Next.js",
-      "TypeScript",
-      "portfolio",
-    ],
     alternates: buildAlternates(lang, ""),
     openGraph: {
       type: "website",
@@ -117,6 +108,13 @@ export default async function Layout({ children, params }: Props) {
         "@type": "Person",
         "@id": `${siteUrl}/#person`,
         name: meta.authorName,
+        // Same person in both scripts, plus the GitHub and domain handle
+        alternateName: [
+          "Anna Burdanova",
+          "Анна Бурданова",
+          "Anna Burd",
+          "AnnaBurd",
+        ].filter((name) => name !== meta.authorName),
         url: `${siteUrl}/${lang}`,
         jobTitle: "Full-stack Engineer",
         knowsAbout: [
@@ -129,6 +127,7 @@ export default async function Layout({ children, params }: Props) {
           "Playwright",
           "Jest",
         ],
+        knowsLanguage: ["en", "ru", "vi"],
         sameAs: [github, linkedin],
       },
       {

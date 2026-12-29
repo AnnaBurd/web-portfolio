@@ -2,6 +2,7 @@
 title: "Ứng dụng AI dịch tài liệu địa chất"
 introduction: "Ứng dụng web dịch tài liệu địa chất dầu khí từ tiếng Nga sang tiếng Việt và ngược lại, kể cả tệp DOCX. Ứng dụng được xây dựng năm 2023 và nâng cấp năm 2026, dùng mô hình ngôn ngữ và bộ dữ liệu bản dịch mẫu riêng để dịch đúng thuật ngữ."
 summary: "Ứng dụng web dịch tài liệu địa chất dầu khí từ tiếng Nga sang tiếng Việt và ngược lại, kể cả tệp DOCX. Xây dựng bằng React, Express, MongoDB và các mô hình ngôn ngữ có thể đổi nhà cung cấp."
+seoDescription: "Ứng dụng web dịch tài liệu địa chất dầu khí từ tiếng Nga sang tiếng Việt và ngược lại, kể cả tệp DOCX. Xây dựng bằng React, Express, MongoDB và LLM."
 mainTag: dự án cá nhân
 tags:
   - Ứng dụng web

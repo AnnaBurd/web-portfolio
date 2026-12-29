@@ -1,6 +1,8 @@
 ---
 title: "VietLand: rao bán đất chính chủ"
 introduction: "Trang web nơi các chủ đất tại Việt Nam bán trực tiếp lô đất của mình, có hình ảnh, bản đồ và biểu mẫu liên hệ. Xây dựng năm 2023 bằng Astro, React và Contentful, làm lại năm 2026 bằng Astro thuần."
+seoTitle: "VietLand: website rao bán đất làm bằng Astro"
+seoDescription: "Trang web nơi các chủ đất tại Việt Nam bán trực tiếp lô đất của mình, có hình ảnh, bản đồ và biểu mẫu liên hệ. Làm lại năm 2026 bằng Astro thuần."
 mainTag: dự án freelance
 tags:
   - Phát triển web

@@ -2,6 +2,8 @@
 title: "AI Translator for Geology Documents"
 introduction: "Web app for translating petroleum-geology documents between Russian and Vietnamese, DOCX files included. Built in 2023 and modernized in 2026, it uses language models and a private dataset of example translations to get the terminology right."
 summary: "Web app for translating petroleum-geology documents between Russian and Vietnamese, DOCX files included. Built with React, Express, MongoDB and switchable LLM providers."
+seoTitle: "Russian-Vietnamese AI Translator for Geology"
+seoDescription: "Web app that translates petroleum-geology documents between Russian and Vietnamese, DOCX files included. Built with React, Express, MongoDB and LLMs."
 mainTag: side project
 tags:
   - Web App

@@ -35,11 +35,14 @@ export async function generateMetadata({
   const meta = siteMeta[lang] ?? siteMeta.en;
 
   const title = frontmatterData.title;
-  const description = clampDescription(frontmatterData.introduction);
+  const description =
+    frontmatterData.seoDescription ??
+    clampDescription(frontmatterData.introduction);
   const path = `/work/${slug}`;
 
   return {
-    title,
+    // Social cards keep the visible title, search results get the longer one
+    title: frontmatterData.seoTitle ?? title,
     description,
     alternates: buildAlternates(lang, path),
     openGraph: {
@@ -92,6 +95,7 @@ export default async function Layout({ children, params }: Props) {
     image: `${siteUrl}${frontmatterData.mockupAsset || defaultOgImage}`,
     author: {
       "@type": "Person",
+      "@id": `${siteUrl}/#person`,
       name: meta.authorName,
       url: siteUrl,
     },

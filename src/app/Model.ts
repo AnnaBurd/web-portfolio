@@ -3,6 +3,10 @@ export type ProjectFrontmatter = {
   introduction: string;
   // Short text for the home page card. Falls back to introduction.
   summary?: string;
+  // <title> and meta description for search results, when the visible title is
+  // just a name or the introduction is over 160 characters.
+  seoTitle?: string;
+  seoDescription?: string;
   previewUrl?: string;
   // "landing" when previewUrl is the product's landing page, not the app itself
   previewKind?: "site" | "landing";

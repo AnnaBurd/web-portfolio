@@ -4,6 +4,7 @@ import { getTranslation } from "../../i18n/server";
 import SmilingFace from "../smiling-face/SmilingFace";
 import { email } from "../contacts/Contacts";
 import Link from "../ui/Link";
+import { siteMeta } from "../../seo";
 import { keepTogether } from "../../typography";
 import Reveal from "../ui/Reveal";
 
@@ -56,7 +57,7 @@ const Footer: React.FC<Props> = async ({ lang }) => {
           </Reveal>
         </div>
         <div className="text-xs opacity-40 md:text-sm">
-          © Anna Burdanova, 2022 - {new Date().getFullYear()}
+          © {siteMeta[lang].authorName}, 2022 - {new Date().getFullYear()}
         </div>
       </div>
     </footer>

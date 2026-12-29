@@ -2,6 +2,7 @@
 title: "Vở ô ly: Handwriting Worksheets"
 introduction: "Handwriting practice for Vietnamese first graders. Type any word, sentence or poem and print a tracing sheet that follows the official school handwriting model."
 summary: "Handwriting practice for Vietnamese first graders. Type any word, sentence or poem and print a tracing sheet that follows the official school handwriting model."
+seoTitle: "Vở ô ly: Vietnamese Handwriting Worksheets"
 mainTag: side project
 tags:
   - SvelteKit

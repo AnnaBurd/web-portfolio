@@ -2,6 +2,8 @@
 title: "VietLand: Land Listing Website"
 introduction: "Website where landowners in Vietnam sell their plots directly, with photos, maps and an inquiry form. Built in 2023 with Astro, React and Contentful and rebuilt in 2026 as a plain Astro site."
 summary: "Website where landowners in Vietnam sell their plots directly, with photos, maps and an inquiry form. Built in 2023 with Astro, React and Contentful, rebuilt in 2026 as a plain Astro site."
+seoTitle: "VietLand: Land Listing Website in Astro"
+seoDescription: "Website where landowners in Vietnam sell their plots directly, with photos, maps and an inquiry form. Built in 2023, rebuilt in 2026 in plain Astro."
 mainTag: freelance project
 tags:
   - Website Development

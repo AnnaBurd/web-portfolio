@@ -2,6 +2,8 @@
 title: "Sunny Clock"
 introduction: "Offline Android game that teaches children to read and set an analog clock. Built in Godot 4, with eleven levels and a bonus, animated characters and a story that ties them together."
 summary: "Offline Android game that teaches children to read and set an analog clock. Built in Godot 4, with eleven levels and a bonus, animated characters and a story that ties them together."
+seoTitle: "Sunny Clock: Educational Game in Godot 4"
+seoDescription: "Offline Android game that teaches children to read and set an analog clock. Built in Godot 4, with eleven levels and a story that ties them together."
 mainTag: side project
 tags:
   - Godot 4

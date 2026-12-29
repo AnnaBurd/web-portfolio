@@ -2,6 +2,7 @@
 title: "Web3 Hash Lab"
 introduction: "Interactive notes on how blockchains, cryptography and quantum computing work. Every idea comes with a demo to play with."
 summary: "Interactive notes on how blockchains, cryptography and quantum computing work. Every idea comes with a demo to play with."
+seoTitle: "Web3 Hash Lab: Interactive Blockchain Demos"
 mainTag: side project
 tags:
   - Interactive

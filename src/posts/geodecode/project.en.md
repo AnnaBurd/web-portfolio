@@ -2,6 +2,8 @@
 title: "GeoDecode: Well-Log Correlation with ML"
 introduction: "Windows app that automates well-log correlation with LightGBM and dynamic time warping, and predicts reservoir properties with a physics-informed neural network."
 summary: "Windows app that automates well-log correlation with LightGBM and dynamic time warping, and predicts reservoir properties with a physics-informed neural network."
+seoTitle: "GeoDecode: Automated Well-Log Correlation with ML"
+seoDescription: "Windows app that automates well-log correlation with LightGBM and dynamic time warping, and predicts reservoir properties with a neural network."
 mainTag: side project
 tags:
   - Python
