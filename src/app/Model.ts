@@ -7,6 +7,9 @@ export type ProjectFrontmatter = {
   // just a name or the introduction is over 160 characters.
   seoTitle?: string;
   seoDescription?: string;
+  // Title lines for the link preview image, when the automatic line breaks
+  // split a word (Vietnamese compounds)
+  ogTitle?: string[];
   previewUrl?: string;
   // "landing" when previewUrl is the product's landing page, not the app itself
   previewKind?: "site" | "landing";

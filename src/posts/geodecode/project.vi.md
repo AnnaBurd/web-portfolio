@@ -1,5 +1,10 @@
 ---
 title: "GeoDecode: liên kết giếng khoan bằng ML"
+ogTitle:
+  - "GeoDecode:"
+  - "liên kết"
+  - "giếng khoan"
+  - "bằng ML"
 introduction: "Ứng dụng Windows tự động liên kết giếng khoan bằng LightGBM và DTW, đồng thời dự đoán tính chất tầng chứa bằng mạng nơ-ron có ràng buộc vật lý."
 summary: "Ứng dụng Windows tự động liên kết giếng khoan bằng LightGBM và DTW, đồng thời dự đoán tính chất tầng chứa bằng mạng nơ-ron có ràng buộc vật lý."
 mainTag: dự án cá nhân

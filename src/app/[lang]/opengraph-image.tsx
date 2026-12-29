@@ -3,6 +3,7 @@ import path from "path";
 import { ImageResponse } from "next/og";
 import { Locale, locales } from "../i18n/i18n-config";
 import { loadOgFonts } from "../_og/fonts";
+import { headingStroke, ogColors } from "../_og/theme";
 
 export const alt = "Anna Burdanova · full-stack engineer portfolio";
 export const size = { width: 1200, height: 630 };
@@ -15,11 +16,6 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
-
-// Colors from globals.css (satori can't read CSS variables)
-const text = "#231f20";
-const panel = "#e3f2fb";
-const highlight = "#ffea82";
 
 type Line = { words: string[]; highlighted?: boolean };
 
@@ -76,7 +72,7 @@ export default async function Image({
         display: "flex",
         padding: 24,
         background: "#fff",
-        color: text,
+        color: ogColors.text,
         fontFamily: "Roboto",
       }}
     >
@@ -89,7 +85,7 @@ export default async function Image({
           justifyContent: "center",
           paddingLeft: 52,
           overflow: "hidden",
-          background: panel,
+          background: ogColors.panel,
         }}
       >
         <div
@@ -122,16 +118,14 @@ export default async function Image({
                         bottom: "8%",
                         left: fontSize * 0.05,
                         right: fontSize * -0.09,
-                        background: highlight,
+                        background: ogColors.highlight,
                       }}
                     />
                   )}
                   <div
                     style={{
                       position: "relative",
-                      // Thickens Playfair's hairlines, which fade away when
-                      // the image is shown about 360px wide (LinkedIn)
-                      WebkitTextStroke: `${fontSize * 0.018}px ${text}`,
+                      WebkitTextStroke: headingStroke(fontSize),
                     }}
                   >
                     {word}
