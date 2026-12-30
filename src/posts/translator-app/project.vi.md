@@ -9,7 +9,6 @@ summary: "Ứng dụng web dịch tài liệu địa chất dầu khí từ ti�
 seoDescription: "Ứng dụng web dịch tài liệu địa chất dầu khí từ tiếng Nga sang tiếng Việt và ngược lại, kể cả tệp DOCX. Xây dựng bằng React, Express, MongoDB và LLM."
 mainTag: dự án cá nhân
 tags:
-  - Ứng dụng web
   - React
   - Node.js
   - MongoDB

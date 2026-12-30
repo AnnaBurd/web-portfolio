@@ -69,6 +69,8 @@ PIN dự đoán hàm lượng sét (Vsh), độ rỗng (Por) và độ bão hòa
 | [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=fff&style=flat-square)](https://pytorch.org/)                          | Mạng nơ-ron có ràng buộc vật lý cho hàm lượng sét, độ rỗng và độ bão hòa nước  |
 | [![PyInstaller](https://img.shields.io/badge/PyInstaller-555?style=flat-square)](https://pyinstaller.org/)                                            | Bản build Windows trong một thư mục, gồm ứng dụng và cả hai tiến trình mô hình |
 
+Mã nguồn không công khai vì ứng dụng được xây dựng trên dữ liệu giếng khoan của một công ty.
+
 ## Thách thức và giải pháp
 
 > Thách thức 1: Mô hình nặng trong một ứng dụng desktop

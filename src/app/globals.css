@@ -135,25 +135,9 @@ h2 {
   content: "";
   position: absolute;
   z-index: -1;
-  will-change: inset;
   inset: 53% -6px 10% 4%;
   background: var(--color-link-highlight);
-}
-
-[data-highlight="false"] .highlight::before {
-  inset: 53% 100% 10% 4%;
-  transition: inset 0s;
-  background: red;
-}
-
-[data-highlight="true"] .highlight::before {
-  transition: inset 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-  /* background: green; */
-}
-
-[data-highlight="true"] .highlight:nth-of-type(2)::before {
-  transition: inset 0.7s 1s cubic-bezier(0.25, 1, 0.5, 1);
-  /* background: blue; */
+  transform-origin: left center;
 }
 
 /* Style text selection */

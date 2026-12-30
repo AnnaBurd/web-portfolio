@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import styles from "./SmilingFace.module.css";
 
 type Props = {
@@ -8,39 +5,9 @@ type Props = {
 };
 
 const SmilingFace: React.FC<Props> = ({ isBlinking = true }) => {
-  const [blinkDelay, setBlinkDelay] = useState(0.3);
-  const blinkDuration = 8;
-
-  // Generate random intervals between blinks
-  useEffect(() => {
-    let timer: NodeJS.Timeout | null = null;
-
-    if (isBlinking)
-      timer = setTimeout(
-        () => {
-          setBlinkDelay((prev) => {
-            return Math.floor(Math.random() * 15);
-          });
-        },
-        (blinkDelay + blinkDuration + 5) * 1000, // Blink with random intervals
-      );
-
-    return () => {
-      timer && clearTimeout(timer);
-    };
-  }, [isBlinking, blinkDelay, blinkDuration]);
-
   return (
     <svg viewBox="0 0 2264 2264" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g
-        id="smiley-face"
-        className={styles["smiley-face"]}
-        style={
-          {
-            "--blink-animation-delay": `${blinkDelay}s`,
-          } as React.CSSProperties
-        }
-      >
+      <g id="smiley-face">
         <path
           id="face"
           d="M2263.59 1132.21C2263.59 1757.05 1757.05 2263.57 1132.21 2263.57C507.382 2263.57 0.850586 1757.05 0.850586 1132.21C0.850586 507.377 507.382 0.854218 1132.21 0.854218C1757.05 0.854218 2263.59 507.377 2263.59 1132.21Z"

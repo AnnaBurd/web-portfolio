@@ -6,7 +6,7 @@ seoTitle: "Vở ô ly: Vietnamese Handwriting Worksheets"
 mainTag: side project
 tags:
   - SvelteKit
-  - Typography
+  - fontkit
   - IndexedDB
   - Vitest
   - Playwright

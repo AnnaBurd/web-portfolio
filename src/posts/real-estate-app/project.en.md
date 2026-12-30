@@ -6,7 +6,6 @@ seoTitle: "VietLand: Land Listing Website in Astro"
 seoDescription: "Website where landowners in Vietnam sell their plots directly, with photos, maps and an inquiry form. Built in 2023, rebuilt in 2026 in plain Astro."
 mainTag: freelance project
 tags:
-  - Website Development
   - Astro
   - React
   - TypeScript
@@ -95,7 +94,7 @@ The new version is live at [viet-land.vn](https://viet-land.vn/).
 
 ### Results Achieved
 
-Version 1 has been online since 2023. Version 2 went live in mid-2026 and now has eight plots and ten guides for buyers. The work on SEO paid off: since the relaunch, relevant traffic has grown, with more visitors who are looking for land.
+Version 1 has been online since 2023. Version 2 went live in mid-2026 and now has eight plots and ten guides for buyers. For years the site had almost no visitors from search. Since the rebuild people have been finding it on Google, mostly through the guides.
 
 ### Lessons Learned
 

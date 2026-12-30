@@ -1,12 +1,11 @@
 import "../globals.css";
+import "../components/reveal/reveal.css";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import { fontPrimary } from "../fonts";
 
 import { Locale, locales } from "../i18n/i18n-config";
 import ContactsBar from "../components/contacts/ContactsBar";
-import SplashScreen from "../components/splash-screen/SplashScreen";
-import { ContextProvider } from "../context/context-provider";
 import { siteUrl, siteMeta, buildAlternates, umami } from "../seo";
 import { github, linkedin } from "../components/contacts/Contacts";
 import Script from "next/script";
@@ -148,13 +147,10 @@ export default async function Layout({ children, params }: Props) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <ContextProvider>
-          <SplashScreen />
-          <ContactsBar />
-          <Header lang={lang} />
-          {children}
-          <Footer lang={lang} />
-        </ContextProvider>
+        <ContactsBar />
+        <Header lang={lang} />
+        {children}
+        <Footer lang={lang} />
         <Script
           src={umami.src}
           data-website-id={umami.websiteId}

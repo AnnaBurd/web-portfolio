@@ -1,3 +1,4 @@
+import RevealGroup from "@/app/components/reveal/RevealGroup";
 import Project from "./Project";
 import styles from "./Project.module.css";
 import { Locale } from "@/app/i18n/i18n-config";
@@ -11,9 +12,9 @@ const Projects: React.FC<Props> = ({ lang }) => {
   return (
     <section className={`wrapper ${styles.projects}`} id="portfolio">
       {projects.map((project) => (
-        <div key={project.slug} className="flex w-full items-center">
+        <RevealGroup key={project.slug} className="flex w-full items-center">
           <Project data={project} lang={lang} />
-        </div>
+        </RevealGroup>
       ))}
     </section>
   );

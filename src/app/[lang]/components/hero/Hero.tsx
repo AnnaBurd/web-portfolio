@@ -5,51 +5,9 @@ import ButtonLink from "../../../components/ui/ButtonLink";
 import { Locale } from "@/app/i18n/i18n-config";
 import { useTranslation } from "@/app/i18n/client";
 import { keepTogether } from "@/app/typography";
-import { cubicBezier, motion } from "framer-motion";
-import { useContext, useEffect, useRef } from "react";
-import { Context } from "@/app/context/context-provider";
 
 type Props = {
   lang: Locale;
-};
-
-const headingVariants = {
-  initial: { opacity: 0, y: 70 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.4,
-      duration: 0.6,
-      ease: cubicBezier(0.17, 0.55, 0.55, 1),
-    },
-  },
-};
-
-const textVariants = {
-  initial: { opacity: 0, y: 70 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.45,
-      duration: 0.55,
-      ease: cubicBezier(0.17, 0.55, 0.55, 1),
-    },
-  },
-};
-
-const buttonVariants = {
-  initial: { opacity: 0, y: 50 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.5,
-      duration: 0.5,
-      ease: cubicBezier(0.17, 0.55, 0.55, 1),
-    },
-  },
 };
 
 const Hero: React.FC<Props> = ({ lang }) => {
@@ -60,39 +18,15 @@ const Hero: React.FC<Props> = ({ lang }) => {
   const intro = keepTogether(translation("intro"));
   const firstEnd = intro.indexOf(". ") + 1;
 
-  const { loadingAnimationState } = useContext(Context);
-
-  // Show the highlight animation only when the page has loaded
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    if (loadingAnimationState === "running") {
-      headingRef.current?.setAttribute("data-highlight", "false");
-    }
-
-    if (loadingAnimationState === "finished") {
-      setTimeout(() => {
-        headingRef.current?.setAttribute("data-highlight", "true");
-      }, 1600);
-    }
-
-    if (loadingAnimationState === "skipped") {
-      headingRef.current?.setAttribute("data-highlight", "true");
-    }
-  }, [loadingAnimationState]);
-
   return (
     <section className="relative flex min-h-[85svh] w-full md:min-h-[100svh]">
       <div className=" absolute inset-[--inset] z-0 bg-[--background-accent]"></div>
       <div className="wrapper  z-10 flex w-full items-center justify-stretch ">
-        <motion.div
-          className="4xl:pb-60 4xl:pt-40 mb-10 mt-16 will-change-transform"
-          animate={loadingAnimationState !== "running" ? "visible" : "initial"}
-        >
-          <motion.h1
-            ref={headingRef}
-            variants={headingVariants}
+        <div className="4xl:pb-60 4xl:pt-40 mb-10 mt-16 sideways:mb-6 sideways:mt-20">
+          <h1
             className={
-              fontSecondary.className + ` mb-6 font-black leading-tight`
+              fontSecondary.className +
+              ` hero-title rise-in mb-6 font-black leading-tight sideways:mb-3 sideways:text-[1.9rem]`
             }
           >
             <span
@@ -102,24 +36,21 @@ const Hero: React.FC<Props> = ({ lang }) => {
                 }),
               }}
             ></span>
-          </motion.h1>
-          <motion.p
-            variants={textVariants}
-            className="mb-12 max-w-prose text-base leading-7 opacity-80 [text-wrap:balance] md:text-lg md:leading-loose"
-          >
+          </h1>
+          <p className="rise-in mb-12 max-w-prose text-base leading-7 [--delay:0.15s] [text-wrap:balance] sideways:mb-5 sideways:text-base sideways:leading-7 md:text-lg md:leading-loose">
             <span className="md:block">{intro.slice(0, firstEnd)}</span>
             {intro.slice(firstEnd)}
-          </motion.p>
+          </p>
 
-          <motion.div variants={buttonVariants}>
+          <div className="rise-in [--delay:0.3s]">
             <ButtonLink
               href="#portfolio"
               className=" min-w-[clamp(10rem,15vw,15rem)]"
             >
               {translationCommon("btn.work")}
             </ButtonLink>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

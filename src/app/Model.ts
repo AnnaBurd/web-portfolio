@@ -30,24 +30,27 @@ export type ProjectFrontmatter = {
   order: number;
 };
 
-export type LiveCardConfig =
-  | {
-      layout: "translator" | "worksheet" | "property" | "lab" | "logs";
-      detail: string;
-      loop: string;
-      poster: string;
-    }
-  | {
-      // mockupAsset with the loop video laid over one of its screens
-      layout: "overlay";
-      loop: string;
-      poster: string;
-      // Width / height of mockupAsset, so the screen box can be placed on it
-      ratio: number;
-      // Screen box in % of the mockup image: x, y, width, height
-      screen: [number, number, number, number];
-      // Corner radius in % of the screen width
-      radius?: number;
-    };
+type Demo = {
+  // Short muted video, and the image shown until it plays
+  loop: string;
+  poster: string;
+};
 
-export type ProjectData ={ slug: string } & ProjectFrontmatter;
+// A still screen at the back, the demo at the front
+export type ScreensCard = Demo & {
+  layout: "translator" | "worksheet" | "property" | "lab" | "logs";
+  detail: string;
+};
+
+// Three phones fanned out like a hand of cards, the demo in the front one
+export type HandCard = Demo & {
+  layout: "hand";
+  left: string;
+  right: string;
+  // Character standing in front of the phones
+  buddy: string;
+};
+
+export type LiveCardConfig = ScreensCard | HandCard;
+
+export type ProjectData = { slug: string } & ProjectFrontmatter;

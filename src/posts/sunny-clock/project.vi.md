@@ -10,7 +10,6 @@ tags:
   - Godot 4
   - GDScript
   - Android
-  - Thiết kế trò chơi
   - Bản địa hóa
 ---
 

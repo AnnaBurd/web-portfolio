@@ -6,11 +6,11 @@
 }
 
 .flag-icon-en {
-  background-image: url("https://flagsapi.com/GB/flat/64.png");
+  background-image: url("/images/flags/gb.svg");
 }
 .flag-icon-ru {
-  background-image: url("https://flagsapi.com/RU/flat/64.png");
+  background-image: url("/images/flags/ru.svg");
 }
 .flag-icon-vi {
-  background-image: url("https://flagsapi.com/VN/flat/64.png");
+  background-image: url("/images/flags/vn.svg");
 }

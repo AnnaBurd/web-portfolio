@@ -5,7 +5,7 @@ summary: "Công cụ luyện viết cho học sinh lớp 1. Nhập một từ, m
 mainTag: dự án cá nhân
 tags:
   - SvelteKit
-  - Kiểu chữ
+  - fontkit
   - IndexedDB
   - Vitest
   - Playwright

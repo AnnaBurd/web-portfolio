@@ -66,6 +66,8 @@ PIN predicts shale volume (Vsh), porosity (Por) and water saturation (Sw) at eve
 | [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=fff&style=flat-square)](https://pytorch.org/)                          | Physics-informed network for shale volume, porosity and water saturation     |
 | [![PyInstaller](https://img.shields.io/badge/PyInstaller-555?style=flat-square)](https://pyinstaller.org/)                                            | One-folder Windows build with the app and both workers frozen as executables |
 
+The code is private because the app was built around a company's well data.
+
 ## Challenges and Solutions
 
 > Challenge 1: Heavy models in a desktop app

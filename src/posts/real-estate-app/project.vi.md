@@ -5,7 +5,6 @@ seoTitle: "VietLand: website rao bán đất làm bằng Astro"
 seoDescription: "Trang web nơi các chủ đất tại Việt Nam bán trực tiếp lô đất của mình, có hình ảnh, bản đồ và biểu mẫu liên hệ. Làm lại năm 2026 bằng Astro thuần."
 mainTag: dự án freelance
 tags:
-  - Phát triển web
   - Astro
   - React
   - TypeScript
@@ -94,7 +93,7 @@ Phiên bản mới đang chạy tại [viet-land.vn](https://viet-land.vn/).
 
 ### Kết quả
 
-Phiên bản 1 hoạt động từ năm 2023. Phiên bản 2 ra mắt giữa năm 2026, hiện có tám lô đất và mười bài hướng dẫn cho người mua. Công sức làm SEO đã có kết quả: từ khi ra mắt bản mới, có thêm nhiều người đang tìm mua đất ghé thăm trang.
+Phiên bản 1 hoạt động từ năm 2023. Phiên bản 2 ra mắt giữa năm 2026, hiện có tám lô đất và mười bài hướng dẫn cho người mua. Nhiều năm liền, trang gần như không có khách từ công cụ tìm kiếm. Từ khi làm lại, nhiều người đã tìm thấy trang qua Google, chủ yếu nhờ các bài hướng dẫn.
 
 ### Bài học rút ra
 

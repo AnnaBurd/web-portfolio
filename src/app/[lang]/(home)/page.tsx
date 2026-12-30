@@ -12,8 +12,8 @@ export default async function Home({ params }: Props) {
   return (
     <main>
       <Hero lang={lang} />
-      <Projects lang={lang} />
       <About lang={lang} />
+      <Projects lang={lang} />
     </main>
   );
 }

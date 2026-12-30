@@ -1,0 +1,197 @@
+/* A coloured panel with two screens on it: .detail lies at the back, .screen
+   with the demo at the front. The link around it brings the hover. */
+.card {
+  position: absolute;
+  inset: 0;
+}
+.card[data-layout="translator"] {
+  background-color: #dedff6;
+  background-image: radial-gradient(#696cb331 1px, transparent 1.2px);
+  background-size: 4% 5%;
+}
+.card[data-layout="translator"] .detail {
+  width: 80%;
+  aspect-ratio: 464/248;
+  top: 6%;
+}
+.card[data-layout="translator"] .detail img {
+  /* Isolate the welcome panel from the layered case-study artwork. */
+  width: 129.31% !important;
+  height: auto !important;
+  max-width: none;
+  transform: translate(-4.5%, -19%);
+}
+.card[data-layout="translator"] .screen {
+  width: 82%;
+  bottom: 10%;
+}
+.card[data-layout="hand"] {
+  background: radial-gradient(ellipse, #fff8df 25%, #ffe8af);
+}
+.card[data-layout="worksheet"] {
+  background-color: #dceae5;
+  background-image:
+    linear-gradient(#628a801c 1px, transparent 1px),
+    linear-gradient(90deg, #628a801c 1px, transparent 1px);
+  background-size: 6.25% 7.8125%;
+}
+.card[data-layout="property"] {
+  background: #efe0cc;
+}
+.card[data-layout="lab"] {
+  background: linear-gradient(125deg, #dce2fa, #bce8df);
+}
+.card[data-layout="logs"] {
+  background: #d5e1f2;
+}
+
+.detail,
+.screen {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 1.2cqw;
+  box-shadow:
+    0 3cqw 6cqw -2cqw #19243d42,
+    0 0 0 1px #19243d12;
+}
+.screen {
+  left: 6%;
+  bottom: 8%;
+}
+.detail {
+  width: 74%;
+  right: 6%;
+  top: 8%;
+  aspect-ratio: 1.6;
+}
+.card[data-layout="worksheet"] .screen {
+  left: 22%;
+  bottom: auto;
+  top: 7.3%;
+  width: 75%;
+}
+.card[data-layout="worksheet"] .detail {
+  left: 3%;
+  top: 28%;
+  width: 18%;
+  aspect-ratio: 0.48;
+  z-index: 1;
+  border-radius: 2.8cqw;
+  rotate: -5deg;
+}
+.card[data-layout="worksheet"] .detail img {
+  object-fit: cover;
+  /* Center handset in the three-phone image. */
+  transform: scale(1.08) translateY(1.25%);
+}
+.card[data-layout="property"] .detail {
+  aspect-ratio: 1.2;
+  rotate: 5deg;
+}
+.card[data-layout="property"] .detail img {
+  max-width: none;
+  width: 218% !important;
+  height: auto !important;
+  transform: translate(-44%, -5.3%);
+}
+.card[data-layout="property"] .screen {
+  width: 73%;
+}
+.card[data-layout="lab"] .detail {
+  left: 6%;
+  width: 76%;
+  top: 6%;
+  aspect-ratio: 1.75;
+}
+.card[data-layout="lab"] .detail img {
+  object-fit: cover;
+  object-position: top;
+}
+.card[data-layout="lab"] .screen {
+  left: auto;
+  right: 6%;
+  width: 69%;
+}
+.card[data-layout="logs"] .detail {
+  width: 62%;
+  right: 5%;
+  top: 7%;
+  aspect-ratio: 1.18;
+}
+.card[data-layout="logs"] .detail img {
+  transform: scale(1.13);
+}
+.card[data-layout="logs"] .screen {
+  width: 56%;
+  left: 5%;
+  bottom: 7%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen,
+  .detail {
+    transition: transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  a:is(:hover, :focus-visible) .screen {
+    transform: translateY(-2cqw) scale(1.025);
+  }
+  a:is(:hover, :focus-visible) .detail {
+    transform: translateY(1cqw);
+  }
+}
+
+/* Assembling the picture.
+   The coloured panel appears first, like an empty desk. Then the back screen
+   slides in from the side it leans on, and once it lies there the front one
+   lands over it. The demo starts when everything is in place, see LoopVideo.
+
+   The start positions only live in the keyframes: a lazy image that waits
+   outside of the panel would not be loaded in advance. The individual
+   translate, rotate and scale properties leave transform to the hover. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-seen="true"]) :is(.detail, .screen) {
+    animation: place 0.9s calc(var(--wait) + var(--turn))
+      cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  }
+  .detail {
+    --turn: 0.2s;
+    --from: 85cqw 0;
+  }
+  .screen {
+    --turn: 0.7s;
+    --from: 0 75cqw;
+  }
+  .card[data-layout="translator"] .detail {
+    --from: 0 -60cqw;
+  }
+  /* A sheet of paper put down on the desk */
+  .card[data-layout="property"] .detail {
+    --from: 105cqw -10cqw;
+    --from-rotate: 24deg;
+  }
+  .card[data-layout="lab"] .detail {
+    --from: -90cqw 0;
+  }
+  /* The sheet first, then the phone next to it */
+  .card[data-layout="worksheet"] .screen {
+    --turn: 0.2s;
+    --from: 0 78cqw;
+  }
+  .card[data-layout="worksheet"] .detail {
+    --turn: 0.7s;
+    --from: -30cqw 6cqw;
+    --from-rotate: -24deg;
+  }
+  /* The two windows come from opposite sides */
+  .card[data-layout="logs"] .screen {
+    --from: -70cqw 0;
+  }
+}
+
+@keyframes place {
+  from {
+    translate: var(--from);
+    rotate: var(--from-rotate, 0deg);
+  }
+}

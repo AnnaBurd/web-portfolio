@@ -1,4 +1,7 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
+
+import { sidewaysPhone } from "./src/app/screens";
 
 const config: Config = {
   content: [
@@ -14,6 +17,13 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("@tailwindcss/container-queries")],
+  plugins: [
+    require("@tailwindcss/container-queries"),
+    // Plugin variants come before md: and lg: in the CSS. The extra html makes
+    // the selector stronger, so that sideways: still wins over them.
+    plugin(({ addVariant }) =>
+      addVariant("sideways", `@media ${sidewaysPhone} { html & }`),
+    ),
+  ],
 };
 export default config;

@@ -6,7 +6,6 @@ seoTitle: "Russian-Vietnamese AI Translator for Geology"
 seoDescription: "Web app that translates petroleum-geology documents between Russian and Vietnamese, DOCX files included. Built with React, Express, MongoDB and LLMs."
 mainTag: side project
 tags:
-  - Web App
   - React
   - Node.js
   - MongoDB

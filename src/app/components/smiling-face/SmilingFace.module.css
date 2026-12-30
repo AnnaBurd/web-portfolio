@@ -1,26 +1,30 @@
-.smiley-face {
-  /* These css variables are dynamically updated in React component */
-  --blink-animation-duration: 8s;
-  --blink-animation-delay: 200s;
-}
-
 .eye {
   transform-origin: 50% 60%;
   transform-box: fill-box;
 }
 
+/* Starts and ends with open eyes. Two blinks per round, unevenly spaced, so it
+   does not look like a clock. */
 .blink {
-  animation: blink var(--blink-animation-duration) var(--blink-animation-delay)
-    infinite;
+  animation: blink 13s 0.6s infinite;
 }
 
 @keyframes blink {
   0%,
+  4%,
+  38%,
+  42%,
   100% {
+    transform: scale(1, 1);
+  }
+  2%,
+  40% {
     transform: scale(1, 0.05);
   }
-  5%,
-  95% {
-    transform: scale(1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
   }
 }

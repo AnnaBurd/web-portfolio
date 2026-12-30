@@ -65,6 +65,8 @@ PIN прогнозирует глинистость (Vsh), пористость 
 | [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=fff&style=flat-square)](https://pytorch.org/)                          | Физически информированная нейросеть для глинистости, пористости и водонасыщенности |
 | [![PyInstaller](https://img.shields.io/badge/PyInstaller-555?style=flat-square)](https://pyinstaller.org/)                                            | Сборка для Windows: одна папка с приложением и обоими рабочими процессами          |
 
+Код закрыт, потому что приложение создавалось на скважинных данных одной компании.
+
 ## Задачи и решения
 
 > Задача 1: Тяжёлые модели в десктопном приложении

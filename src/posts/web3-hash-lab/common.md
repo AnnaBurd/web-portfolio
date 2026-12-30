@@ -3,7 +3,7 @@ previewUrl: https://web3-lab.annaburd.me/
 mockupAsset: /images/work/web3-hash-lab/mockup.png
 previewAsset: /images/work/web3-hash-lab/preview.mp4
 previewPoster: /images/work/web3-hash-lab/preview-poster.jpg
-order: 5
+order: 3
 card:
   layout: lab
   detail: /images/work/web3-hash-lab/preview-poster.jpg

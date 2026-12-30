@@ -5,6 +5,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { fontSecondary } from "@/app/fonts";
 
 import Link from "@/app/components/ui/Link";
+import { getSiteLinks } from "@/app/projectLinks";
 import { keepTogether } from "@/app/typography";
 import Markdown from "./components/Markdown";
 import StoreSoon from "./components/StoreSoon";
@@ -12,7 +13,7 @@ import StoreSoon from "./components/StoreSoon";
 import { Locale } from "@/app/i18n/i18n-config";
 import { getProjectData } from "@/scripts/getProjectsData";
 import { getTranslation } from "@/app/i18n/server";
-import Reveal from "@/app/components/ui/Reveal";
+import Reveal from "@/app/components/reveal/Reveal";
 
 type Props = {
   params: Promise<{ slug: string; lang: Locale }>;
@@ -29,11 +30,7 @@ export default async function ProjectPage(props: Props) {
     ? await sharp(path.join(process.cwd(), "public", poster)).metadata()
     : undefined;
 
-  // With a current version set, previewUrl is the older one kept online,
-  // e.g. VietLand v1, which is also the one shown in the video
-  const { currentVersionUrl, previewUrl } = projectData.frontmatterData;
-  const liveUrl = currentVersionUrl ?? previewUrl;
-  const v1Url = currentVersionUrl ? previewUrl : undefined;
+  const { liveUrl, v1Url } = getSiteLinks(projectData.frontmatterData);
   const isLanding = projectData.frontmatterData.previewKind === "landing";
   const { playStoreUrl, title } = projectData.frontmatterData;
 
@@ -42,29 +39,29 @@ export default async function ProjectPage(props: Props) {
       <div className=" absolute inset-[--inset] z-0 bg-[--background-accent]"></div>
 
       <div className="wrapper z-10  ">
-        <div className=" mb-[3vh] mt-[20vh] flex flex-col items-center text-center md:mb-20 ">
+        <div className=" mb-[3vh] mt-[20vh] flex flex-col items-center text-center sideways:mb-10 sideways:mt-24 md:mb-20 ">
           <Reveal>
             <h4 className="mb-1 text-sm font-semibold uppercase tracking-widest opacity-30">
               {translation("title")}
             </h4>
           </Reveal>
-          <Reveal options={{ animationDelay: 0.15 }}>
+          <Reveal delay={0.05}>
             <h1
               className={
                 fontSecondary.className +
-                ` mb-6 max-w-[18ch] font-black leading-tight [text-wrap:balance]`
+                ` mb-6 max-w-[18ch] font-black leading-tight [text-wrap:balance] sideways:mb-3 sideways:max-w-none sideways:text-[1.9rem]`
               }
             >
               {keepTogether(projectData.frontmatterData.title)}
             </h1>
           </Reveal>
-          <Reveal options={{ animationDelay: 0.3 }}>
-            <p className=" my-auto max-w-prose text-base leading-7 opacity-80 [text-wrap:balance] md:text-lg md:leading-loose">
+          <Reveal delay={0.1}>
+            <p className=" my-auto max-w-prose text-base leading-7 opacity-80 [text-wrap:balance] sideways:text-base sideways:leading-7 md:text-lg md:leading-loose">
               {keepTogether(projectData.frontmatterData.introduction)}
             </p>
           </Reveal>
 
-          <Reveal className="mt-6" options={{ animationDelay: 0.5 }}>
+          <Reveal className="mt-6 sideways:mt-4" delay={0.15}>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
               {projectData.frontmatterData.repositoryUrl && (
                 <Link
@@ -137,7 +134,7 @@ export default async function ProjectPage(props: Props) {
 
         <Reveal
           className="mb-6 w-full overflow-hidden  rounded-sm opacity-[0.99]   md:mx-auto md:mb-6 md:w-2/3"
-          options={{ animationDelay: 0.8 }}
+          delay={0.2}
           containerClassName="shadow-xl"
         >
           {projectData.frontmatterData.previewAsset ? (

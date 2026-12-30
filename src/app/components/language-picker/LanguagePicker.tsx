@@ -18,20 +18,12 @@ type Props = {
 };
 
 // Preload image flags so they are ready when the user changes language
-ReactDOM.preload("https://flagsapi.com/GB/flat/64.png", {
-  as: "image",
-  fetchPriority: "low",
-});
-
-ReactDOM.preload("https://flagsapi.com/RU/flat/64.png", {
-  as: "image",
-  fetchPriority: "low",
-});
-
-ReactDOM.preload("https://flagsapi.com/VN/flat/64.png", {
-  as: "image",
-  fetchPriority: "low",
-});
+["gb", "ru", "vn"].forEach((country) =>
+  ReactDOM.preload(`/images/flags/${country}.svg`, {
+    as: "image",
+    fetchPriority: "low",
+  }),
+);
 
 export default function LanguagePicker({ currentLang }: Props) {
   const { t } = useTranslation(currentLang, "common");

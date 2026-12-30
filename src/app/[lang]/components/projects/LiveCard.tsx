@@ -1,48 +1,27 @@
 import Image from "next/image";
-import styles from "./Project.module.css";
-import { LiveCardConfig } from "@/app/Model";
+
+import { LiveCardConfig, ScreensCard } from "@/app/Model";
+import { imageSizes } from "@/app/screens";
 import LoopVideo from "./LoopVideo";
+import PhoneHand from "./PhoneHand";
+import styles from "./LiveCard.module.css";
 
 type Props = {
   card: LiveCardConfig;
-  mockupAsset: string;
   alt: string;
   sizes: string;
 };
 
-const LiveCard: React.FC<Props> = ({ card, mockupAsset, alt, sizes }) => {
-  if (card.layout === "overlay") {
-    const [x, y, w, h] = card.screen;
-    return (
-      <span className={styles.phones}>
-        <span
-          className="relative block w-full"
-          style={{ aspectRatio: card.ratio }}
-        >
-          <Image src={mockupAsset} alt={alt} sizes={sizes} quality={90} fill />
-          <LoopVideo
-            src={card.loop}
-            poster={card.poster}
-            className={styles.game}
-            style={{
-              left: `${x}%`,
-              top: `${y}%`,
-              width: `${w}%`,
-              height: `${h}%`,
-              borderRadius: `${card.radius ?? 0}% / ${((card.radius ?? 0) * w * card.ratio) / h}%`,
-            }}
-          />
-        </span>
-      </span>
-    );
-  }
-
+const Screens: React.FC<{ card: ScreensCard; sizes: string }> = ({
+  card,
+  sizes,
+}) => {
   // Allow for zoom when isolating one panel from a composite image.
   const detailSizes =
-    card.layout === "property" ? "(min-width: 1024px) 85vw, 165vw" : sizes;
+    card.layout === "property" ? imageSizes("85vw", "165vw") : sizes;
 
   return (
-    <span role="img" aria-label={alt}>
+    <>
       <span className={styles.detail}>
         <Image src={card.detail} alt="" sizes={detailSizes} quality={90} fill />
       </span>
@@ -53,8 +32,24 @@ const LiveCard: React.FC<Props> = ({ card, mockupAsset, alt, sizes }) => {
           className="block w-full"
         />
       </span>
-    </span>
+    </>
   );
 };
+
+/** A project's picture on the home page, put together around a short demo. */
+const LiveCard: React.FC<Props> = ({ card, alt, sizes }) => (
+  <span
+    role="img"
+    aria-label={alt}
+    className={styles.card}
+    data-layout={card.layout}
+  >
+    {card.layout === "hand" ? (
+      <PhoneHand card={card} />
+    ) : (
+      <Screens card={card} sizes={sizes} />
+    )}
+  </span>
+);
 
 export default LiveCard;

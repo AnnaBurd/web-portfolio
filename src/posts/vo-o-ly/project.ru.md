@@ -5,7 +5,7 @@ summary: "Прописи для вьетнамских первоклассни�
 mainTag: пет-проект
 tags:
   - SvelteKit
-  - Типографика
+  - fontkit
   - IndexedDB
   - Vitest
   - Playwright

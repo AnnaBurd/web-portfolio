@@ -9,7 +9,6 @@ tags:
   - Godot 4
   - GDScript
   - Android
-  - Game Design
   - Localization
 ---
 

@@ -5,11 +5,11 @@ repositoryUrl: https://github.com/AnnaBurd/web-real-estate
 mockupAsset: /images/work/real-estate-app/mockup.png
 previewAsset: /images/work/real-estate-app/preview.mp4
 previewPoster: /images/work/real-estate-app/preview-poster.jpg
-order: 4
+order: 2
 card:
   layout: property
   detail: /images/work/real-estate-app/mockup.png
   loop: /images/work/real-estate-app/card-loop.mp4
   poster: /images/work/real-estate-app/card-loop.jpg
-editedAt: 2026-12-15
+editedAt: 2026-12-30
 ---

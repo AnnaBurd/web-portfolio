@@ -5,11 +5,11 @@ summary: "Interactive notes on how blockchains, cryptography and quantum computi
 seoTitle: "Web3 Hash Lab: Interactive Blockchain Demos"
 mainTag: side project
 tags:
-  - Interactive
+  - React
+  - Vite
   - Cryptography
   - Blockchain
   - Quantum Computing
-  - React
 ---
 
 ## Goals and Requirements

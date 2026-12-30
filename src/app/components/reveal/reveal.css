@@ -1,0 +1,78 @@
+/* Everything that moves in: the opening of the home page, the blocks that rise in
+   on scroll (Reveal, RevealGroup) and the marker drawn behind words. */
+
+/* The marker is drawn from left to right, once its heading has settled */
+[data-seen="false"] .highlight::before {
+  transform: scaleX(0);
+}
+
+[data-seen="true"] .highlight::before {
+  animation: draw-marker 0.6s var(--marker-delay, 0.4s)
+    cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+/* In the footer the smiley draws the marker, see RollingSmiley */
+[data-marker="rolled"] .highlight::before {
+  transform: scaleX(var(--marker, 0));
+  animation: none;
+}
+
+/* Blocks that rise in on scroll. The ones inside a group count their wait
+   from the same moment. */
+.reveal {
+  --rise: 28px;
+}
+
+.reveal[data-seen="false"] > * {
+  opacity: 0;
+}
+
+.reveal[data-seen="true"] > * {
+  animation: rise-in 0.7s var(--wait) cubic-bezier(0.25, 0.6, 0.3, 1) backwards;
+}
+
+/* Opening of the home page. Plain CSS, so it starts with the first paint and
+   does not wait for scripts: the text rises in, stays a moment, and then the
+   marker picks out the words one after the other. */
+.rise-in {
+  animation: rise-in 0.8s var(--delay, 0s) cubic-bezier(0.25, 0.6, 0.3, 1)
+    backwards;
+}
+
+.hero-title .highlight::before {
+  animation: draw-marker 0.7s 1.6s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+.hero-title .highlight:nth-of-type(2)::before {
+  animation-delay: 2.3s;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 40px));
+  }
+}
+
+@keyframes draw-marker {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-seen] .highlight::before {
+    animation: none;
+  }
+
+  /* Only fade in, all at once */
+  .reveal {
+    --rise: 0px;
+    --wait: 0s !important;
+  }
+
+  .rise-in,
+  .hero-title .highlight::before {
+    animation: none;
+  }
+}

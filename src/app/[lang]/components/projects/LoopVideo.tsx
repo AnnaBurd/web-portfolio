@@ -3,6 +3,9 @@
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 
+import { useRevealGroup } from "@/app/components/reveal/RevealGroup";
+import { twoColumns } from "@/app/screens";
+
 type Props = {
   src: string;
   poster: string;
@@ -11,42 +14,47 @@ type Props = {
 };
 
 /**
- * A muted loop that plays only while most of it is on screen. Nothing is
- * downloaded before the first play (preload="none"), and people who ask for
- * less motion, or for less data, only see the poster.
+ * A muted loop that plays only while it is in the middle of the screen, so never
+ * two at a time, and only once its picture is assembled. Nothing is downloaded
+ * before the first play (preload="none"), and people who ask for less motion, or
+ * for less data, only see the poster.
  */
 const LoopVideo: React.FC<Props> = ({ src, poster, className, style }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
+  const isReady = useRevealGroup()?.hasSettled ?? true;
 
   useEffect(() => {
     const video = ref.current;
-    if (!video || reduceMotion) return;
+    if (!video || reduceMotion || !isReady) return;
     const saveData = (navigator as { connection?: { saveData?: boolean } })
       .connection?.saveData;
     if (saveData) return;
 
-    const observer = new IntersectionObserver(
+    // In one column the text is below the picture, so while it is being read
+    // the picture is in the upper half
+    const isOneColumn = !window.matchMedia(twoColumns).matches;
+    const middle = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.6) {
-          // Autoplay can still be refused (e.g. iOS low power mode): the
-          // poster then stays, which is fine
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-          // Start a fresh demo on return, without seeking while still visible.
-          if (!entry.isIntersecting && video.currentTime > 0)
-            video.currentTime = 0;
-        }
+        // Autoplay can still be refused (e.g. iOS low power mode): the
+        // poster then stays, which is fine
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
       },
-      { threshold: [0, 0.6] },
+      { rootMargin: isOneColumn ? "-25% 0px -40% 0px" : "-50% 0px -30% 0px" },
     );
-    observer.observe(video);
+    // Start a fresh demo on return, without seeking while still visible
+    const screen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && video.currentTime > 0) video.currentTime = 0;
+    });
+    middle.observe(video);
+    screen.observe(video);
     return () => {
-      observer.disconnect();
+      middle.disconnect();
+      screen.disconnect();
       video.pause();
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, isReady]);
 
   return (
     <video

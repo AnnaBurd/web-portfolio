@@ -5,11 +5,11 @@ summary: "Ghi chú tương tác về cách hoạt động của blockchain, mậ
 seoTitle: "Web3 Hash Lab: demo tương tác về blockchain"
 mainTag: dự án cá nhân
 tags:
-  - Tương tác
+  - React
+  - Vite
   - Mật mã học
   - Blockchain
   - Điện toán lượng tử
-  - React
 ---
 
 ## Mục tiêu và yêu cầu
