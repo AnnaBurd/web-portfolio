@@ -1,5 +1,6 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 type Props = {
@@ -15,7 +16,13 @@ type Props = {
 export const PostVideo: React.FC<Props> = ({ src, label, title }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
-  const poster = src.replace(/\.(mp4|webm)$/, "-poster.jpg");
+  // The attribute takes a single file, so this is the one for sharp screens
+  const { src: poster } = getImageProps({
+    src: src.replace(/\.(mp4|webm)$/, "-poster.jpg"),
+    alt: "",
+    width: 640,
+    height: 400,
+  }).props;
 
   useEffect(() => {
     const video = ref.current;

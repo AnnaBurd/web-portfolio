@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { HandCard } from "@/app/Model";
 import { imageSizes } from "@/app/screens";
-import LoopVideo from "./LoopVideo";
+import Demo from "./Demo";
 import styles from "./PhoneHand.module.css";
 
 const partSizes = `(min-width: 1536px) 180px, ${imageSizes("15vw", "30vw")}`;
@@ -16,11 +16,7 @@ const PhoneHand: React.FC<{ card: HandCard }> = ({ card }) => (
       </span>
     ))}
     <span className={styles.phone}>
-      <LoopVideo
-        src={card.loop}
-        poster={card.poster}
-        className="block h-full w-full object-cover"
-      />
+      <Demo demo={card} sizes={partSizes} />
     </span>
     <span className={styles.buddy}>
       <Image src={card.buddy} alt="" sizes={partSizes} quality={90} fill />

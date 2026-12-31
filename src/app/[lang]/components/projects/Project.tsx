@@ -22,9 +22,9 @@ const Project: React.FC<Props> = async ({ data, lang }) => {
   return (
     <article className="gap-x grid w-full py-10 sideways:grid-cols-[1.15fr_1fr] sideways:py-0 lg:grid-cols-2">
       <Reveal className="pointer-events-none @container sideways:self-end lg:self-end">
-        <h4 className="mb-1 text-sm font-medium uppercase tracking-wide opacity-30">
+        <p className="mb-1 text-sm font-medium uppercase tracking-wide opacity-65">
           {data.mainTag}
-        </h4>
+        </p>
         <h2
           className={`${fontSecondary.className} ${styles.title} mb-4 font-black leading-tight sideways:mb-2`}
         >

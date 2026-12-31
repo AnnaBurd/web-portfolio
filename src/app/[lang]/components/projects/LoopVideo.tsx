@@ -8,18 +8,16 @@ import { twoColumns } from "@/app/screens";
 
 type Props = {
   src: string;
-  poster: string;
   className?: string;
-  style?: React.CSSProperties;
 };
 
 /**
  * A muted loop that plays only while it is in the middle of the screen, so never
  * two at a time, and only once its picture is assembled. Nothing is downloaded
  * before the first play (preload="none"), and people who ask for less motion, or
- * for less data, only see the poster.
+ * for less data, only see the still behind it.
  */
-const LoopVideo: React.FC<Props> = ({ src, poster, className, style }) => {
+const LoopVideo: React.FC<Props> = ({ src, className }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
   const isReady = useRevealGroup()?.hasSettled ?? true;
@@ -37,7 +35,7 @@ const LoopVideo: React.FC<Props> = ({ src, poster, className, style }) => {
     const middle = new IntersectionObserver(
       ([entry]) => {
         // Autoplay can still be refused (e.g. iOS low power mode): the
-        // poster then stays, which is fine
+        // still then stays, which is fine
         if (entry.isIntersecting) video.play().catch(() => {});
         else video.pause();
       },
@@ -60,14 +58,12 @@ const LoopVideo: React.FC<Props> = ({ src, poster, className, style }) => {
     <video
       ref={ref}
       src={src}
-      poster={poster}
       muted
       loop
       playsInline
       preload="none"
       aria-hidden="true"
       className={className}
-      style={style}
     />
   );
 };

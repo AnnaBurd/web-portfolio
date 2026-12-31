@@ -34,7 +34,11 @@ const Navbar: React.FC<Props> = ({ lang }) => {
 
   return (
     <>
-      <MobileNavbar lang={lang} links={links} />
+      <MobileNavbar
+        lang={lang}
+        links={links}
+        menuLabel={translation("nav.menu")}
+      />
 
       <nav className="mr-0.5 max-md:hidden">
         {links.map((link) => (

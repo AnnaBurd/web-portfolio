@@ -5,7 +5,8 @@
   "mockupAlt": "Mockup of the {{title}} project",
   "nav": {
     "work": "my work",
-    "contacts": "get in touch"
+    "contacts": "get in touch",
+    "menu": "Menu"
   },
   "btn": {
     "work": "See my work",

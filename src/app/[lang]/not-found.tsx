@@ -8,7 +8,7 @@ export default function NotFound() {
     <section className="relative flex min-h-screen w-full">
       <div className=" absolute inset-[--inset] z-0 bg-[--background-accent]"></div>
       <div className="wrapper  z-10 flex w-full items-center justify-stretch ">
-        <div className="absolute top-24 -mt-2 mb-1 text-lg font-semibold uppercase tracking-widest opacity-30">
+        <div className="absolute top-24 -mt-2 mb-1 text-lg font-semibold uppercase tracking-widest opacity-65">
           404
         </div>
         <div className="mx-auto w-full max-w-prose text-center">

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { LiveCardConfig, ScreensCard } from "@/app/Model";
 import { imageSizes } from "@/app/screens";
-import LoopVideo from "./LoopVideo";
+import Demo from "./Demo";
 import PhoneHand from "./PhoneHand";
 import styles from "./LiveCard.module.css";
 
@@ -11,6 +11,8 @@ type Props = {
   alt: string;
   sizes: string;
 };
+
+const demoSizes = `(min-width: 1536px) 480px, ${imageSizes("38vw", "75vw")}`;
 
 const Screens: React.FC<{ card: ScreensCard; sizes: string }> = ({
   card,
@@ -23,14 +25,10 @@ const Screens: React.FC<{ card: ScreensCard; sizes: string }> = ({
   return (
     <>
       <span className={styles.detail}>
-        <Image src={card.detail} alt="" sizes={detailSizes} quality={90} fill />
+        <Image src={card.detail} alt="" sizes={detailSizes} fill />
       </span>
       <span className={styles.screen}>
-        <LoopVideo
-          src={card.loop}
-          poster={card.poster}
-          className="block w-full"
-        />
+        <Demo demo={card} sizes={demoSizes} />
       </span>
     </>
   );

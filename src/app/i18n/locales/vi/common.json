@@ -5,7 +5,8 @@
   "mockupAlt": "Hình minh họa dự án {{title}}",
   "nav": {
     "work": "dự án của tôi",
-    "contacts": "liên hệ"
+    "contacts": "liên hệ",
+    "menu": "Menu"
   },
   "btn": {
     "work": "Xem dự án của tôi",

@@ -60,7 +60,7 @@ const Footer: React.FC<Props> = async ({ lang }) => {
             </p>
           </Reveal>
         </RevealGroup>
-        <div className="text-xs opacity-40 md:text-sm">
+        <div className="text-xs opacity-65 md:text-sm">
           © {siteMeta[lang].authorName}, 2022 - {new Date().getFullYear()}
         </div>
       </div>

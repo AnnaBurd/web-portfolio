@@ -30,20 +30,20 @@ export type ProjectFrontmatter = {
   order: number;
 };
 
-type Demo = {
+export type DemoFiles = {
   // Short muted video, and the image shown until it plays
   loop: string;
   poster: string;
 };
 
 // A still screen at the back, the demo at the front
-export type ScreensCard = Demo & {
+export type ScreensCard = DemoFiles & {
   layout: "translator" | "worksheet" | "property" | "lab" | "logs";
   detail: string;
 };
 
 // Three phones fanned out like a hand of cards, the demo in the front one
-export type HandCard = Demo & {
+export type HandCard = DemoFiles & {
   layout: "hand";
   left: string;
   right: string;

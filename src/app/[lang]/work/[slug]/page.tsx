@@ -1,5 +1,3 @@
-import path from "path";
-import sharp from "sharp";
 import Image from "next/image";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { fontSecondary } from "@/app/fonts";
@@ -11,6 +9,7 @@ import Markdown from "./components/Markdown";
 import StoreSoon from "./components/StoreSoon";
 
 import { Locale } from "@/app/i18n/i18n-config";
+import { getImageSize } from "@/scripts/getImageSize";
 import { getProjectData } from "@/scripts/getProjectsData";
 import { getTranslation } from "@/app/i18n/server";
 import Reveal from "@/app/components/reveal/Reveal";
@@ -25,14 +24,11 @@ export default async function ProjectPage(props: Props) {
 
   const translation = (await getTranslation(params.lang, "project")).t;
 
-  const poster = projectData.frontmatterData.previewPoster;
-  const posterSize = poster
-    ? await sharp(path.join(process.cwd(), "public", poster)).metadata()
-    : undefined;
-
   const { liveUrl, v1Url } = getSiteLinks(projectData.frontmatterData);
   const isLanding = projectData.frontmatterData.previewKind === "landing";
-  const { playStoreUrl, title } = projectData.frontmatterData;
+  const { playStoreUrl, previewAsset, previewPoster, mockupAsset, title } =
+    projectData.frontmatterData;
+  const still = previewPoster ?? mockupAsset;
 
   return (
     <article className=" flex min-h-screen w-full overflow-x-hidden">
@@ -41,9 +37,9 @@ export default async function ProjectPage(props: Props) {
       <div className="wrapper z-10  ">
         <div className=" mb-[3vh] mt-[20vh] flex flex-col items-center text-center sideways:mb-10 sideways:mt-24 md:mb-20 ">
           <Reveal>
-            <h4 className="mb-1 text-sm font-semibold uppercase tracking-widest opacity-30">
+            <p className="mb-1 text-sm font-semibold uppercase tracking-widest opacity-65">
               {translation("title")}
-            </h4>
+            </p>
           </Reveal>
           <Reveal delay={0.05}>
             <h1
@@ -137,39 +133,35 @@ export default async function ProjectPage(props: Props) {
           delay={0.2}
           containerClassName="shadow-xl"
         >
-          {projectData.frontmatterData.previewAsset ? (
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              poster={projectData.frontmatterData.previewPoster}
-              // The poster's size gives the box its aspect ratio before the
-              // video loads, so the text below doesn't jump.
-              width={posterSize?.width}
-              height={posterSize?.height}
-              className="block h-auto w-full"
-            >
-              <source
-                src={projectData.frontmatterData.previewAsset}
-                type={
-                  projectData.frontmatterData.previewAsset.endsWith(".webm")
-                    ? "video/webm"
-                    : "video/mp4"
-                }
-              />
-            </video>
-          ) : (
+          {/* The video is see-through until it plays. The still under it is
+              ready sooner and keeps the place, so the text doesn't jump. */}
+          <div className="relative">
             <Image
-              src={projectData.frontmatterData.mockupAsset}
-              alt={projectData.frontmatterData.title}
-              width={1440}
-              height={900}
+              src={still}
+              alt={title}
+              {...await getImageSize(still)}
               sizes="(min-width: 768px) 66vw, 100vw"
               className="h-auto w-full"
+              priority
             />
-          )}
+            {previewAsset && (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="absolute inset-0 h-full w-full object-cover"
+              >
+                <source
+                  src={previewAsset}
+                  type={
+                    previewAsset.endsWith(".webm") ? "video/webm" : "video/mp4"
+                  }
+                />
+              </video>
+            )}
+          </div>
         </Reveal>
 
         {/* The white spread ends the blue block where the article starts, so on

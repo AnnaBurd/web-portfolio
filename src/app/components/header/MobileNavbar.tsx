@@ -8,6 +8,7 @@ import contacts from "../contacts/Contacts";
 type Props = {
   lang: Locale;
   links: { path: string; text: string }[];
+  menuLabel: string;
 };
 
 const Path = (props: any) => (
@@ -78,7 +79,7 @@ const linkVariants = {
   },
 };
 
-const MobileNavbar: React.FC<Props> = ({ lang, links }) => {
+const MobileNavbar: React.FC<Props> = ({ lang, links, menuLabel }) => {
   const [isOpen, toggleOpen] = useCycle(false, true);
   const containerRef = useRef(null);
   //   const { height } = useDimensions(containerRef);
@@ -96,6 +97,8 @@ const MobileNavbar: React.FC<Props> = ({ lang, links }) => {
           toggleOpen();
         }}
         className="z-50"
+        aria-label={menuLabel}
+        aria-expanded={isOpen}
       >
         <svg width="26" height="26" viewBox="0 0 23 23">
           <Path
@@ -153,6 +156,7 @@ const MobileNavbar: React.FC<Props> = ({ lang, links }) => {
               key={contact.key}
               variants={linkVariants}
               href={contact.href}
+              aria-label={contact.label}
               {...externalLinkProps(contact.href)}
               data-umami-event={contact.event}
               whileHover={{ color: "var(--color-btn-active)" }}
