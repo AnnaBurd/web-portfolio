@@ -7,6 +7,18 @@ const work = "public/images/work";
 const hidePhoneNumber = [[/\+?84[\s()\d-]{8,}/g, "+84(00)000-0000"]];
 
 export default {
+  // The picture in the main README, one language per screen
+  readme: {
+    url: "https://annaburd.me/",
+    layout: "all",
+    out: "preview/mockup.webp",
+    paths: {
+      monitor: "/en/work/translator-app",
+      laptop: "/ru",
+      tablet: "/vi/work/vo-o-ly",
+      phone: "/en/work/sunny-clock",
+    },
+  },
   "vietland-v1": {
     url: "https://v1.viet-land.vn/",
     layout: "all",

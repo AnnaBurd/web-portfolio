@@ -76,3 +76,19 @@
     animation: none;
   }
 }
+
+/* Without scripts nothing sets data-seen or moves the smiley, so everything is
+   simply in place. !important beats the inline start position of the smiley. */
+@media (scripting: none) {
+  .reveal[data-seen="false"] > * {
+    opacity: 1;
+  }
+
+  [data-seen="false"] .highlight::before {
+    transform: none;
+  }
+
+  .rolling-smiley {
+    transform: none !important;
+  }
+}

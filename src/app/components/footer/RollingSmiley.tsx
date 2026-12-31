@@ -91,7 +91,7 @@ const RollingSmiley = () => {
   return (
     <span ref={ref} aria-hidden="true" className="block h-full w-full">
       <motion.span
-        className="block aspect-square w-full"
+        className="rolling-smiley block aspect-square w-full"
         style={{ x, rotate, scale }}
         onPointerEnter={turn}
         onClick={turn}

@@ -140,6 +140,28 @@ h2 {
   transform-origin: left center;
 }
 
+/* The server sends a page as its loading screen, with the content in a hidden
+   block after the footer that a script moves into place. Without scripts, show
+   that block instead of the loading screen and keep the footer last. */
+@media (scripting: none) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body > .loading-screen {
+    display: none;
+  }
+
+  body > div[hidden] {
+    display: block;
+  }
+
+  body > footer {
+    order: 1;
+  }
+}
+
 /* Style text selection */
 ::selection {
   background: var(--color-link-highlight);

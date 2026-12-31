@@ -11,10 +11,6 @@ function getPreferredLocale(request: NextRequest): string | undefined {
   const localeCookie = request.cookies.get(cookieName);
 
   if (localeCookie && availableLocales.some((l) => l === localeCookie.value)) {
-    console.log(
-      "🌍 getPreferredLocale: got locale preferences from cookie - ",
-      localeCookie.value,
-    );
     return localeCookie.value;
   }
 
@@ -25,13 +21,7 @@ function getPreferredLocale(request: NextRequest): string | undefined {
     },
   }).languages(availableLocales);
 
-  console.log(
-    "🌍 getPreferredLocale: got locale preferences from the request header - ",
-    languages[0],
-  );
-
-  const preferredLocale = languages[0];
-  return preferredLocale;
+  return languages[0];
 }
 
 export function middleware(request: NextRequest) {
@@ -42,8 +32,6 @@ export function middleware(request: NextRequest) {
   );
 
   if (pathnameHasLocale) return; // The pathname already has a locale, so we don't need to redirect
-
-  console.log(`➡️ middleware - redirecting ${pathname} to correct locale`);
 
   // Check if the browser has a default language preference
   const preferredLocale = getPreferredLocale(request);

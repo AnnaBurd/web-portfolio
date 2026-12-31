@@ -4,70 +4,33 @@ import fs from "fs";
 import matter from "gray-matter";
 import path from "path";
 
-export const getProjectsData = (lang: Locale) => {
-  const projectsFiles = fs.readdirSync(
-    path.join(process.cwd(), "src", "posts"),
-  );
+const postsDir = path.join(process.cwd(), "src", "posts");
 
-  // Map the file names to the posts data
-  const projects = projectsFiles.map((filename) => {
-    // console.log("filename", filename);
+const readMarkdown = (folder: string, filename: string) =>
+  matter(fs.readFileSync(path.join(postsDir, folder, filename), "utf8"));
 
-    const slug = filename.toLowerCase();
-    const fileContent = fs.readFileSync(
-      path.join(process.cwd(), "src", "posts", filename, `project.${lang}.md`),
-      "utf8",
-    );
-
-    const commonFileContent = fs.readFileSync(
-      path.join(process.cwd(), "src", "posts", filename, `common.md`),
-      "utf8",
-    );
-
-    // console.log("slug", slug);
-    // console.log("fileContent", fileContent);
-
-    const parsedContent = matter(fileContent);
-    const commonParsedContent = matter(commonFileContent);
-    // console.log("parsedContent", parsedContent);
-
-    const frontmatterData = {
-      ...commonParsedContent.data,
-      ...parsedContent.data,
-    } as ProjectFrontmatter;
-
-    return {
-      slug,
-      ...frontmatterData,
-    };
-  });
-
-  return projects.sort((a, b) => a.order - b.order);
-};
-
-export const getProjectData = (slug: string, lang: Locale) => {
-  const fileContent = fs.readFileSync(
-    path.join(process.cwd(), "src", "posts", slug, `project.${lang}.md`),
-    "utf8",
-  );
-
-  const commonFileContent = fs.readFileSync(
-    path.join(process.cwd(), "src", "posts", slug, `common.md`),
-    "utf8",
-  );
-
-  const parsedContent = matter(fileContent);
-  const commonParsedContent = matter(commonFileContent);
-
-  const frontmatterData = {
-    ...commonParsedContent.data,
-    ...parsedContent.data,
-  } as ProjectFrontmatter;
-
-  const content = parsedContent.content;
+// Fields in the localized file override the ones in common.md
+const readProject = (folder: string, lang: Locale) => {
+  const localized = readMarkdown(folder, `project.${lang}.md`);
+  const common = readMarkdown(folder, "common.md");
 
   return {
-    frontmatterData,
-    content,
+    frontmatterData: {
+      ...common.data,
+      ...localized.data,
+    } as ProjectFrontmatter,
+    content: localized.content,
   };
 };
+
+export const getProjectsData = (lang: Locale) =>
+  fs
+    .readdirSync(postsDir)
+    .map((folder) => ({
+      slug: folder.toLowerCase(),
+      ...readProject(folder, lang).frontmatterData,
+    }))
+    .sort((a, b) => a.order - b.order);
+
+export const getProjectData = (slug: string, lang: Locale) =>
+  readProject(slug, lang);

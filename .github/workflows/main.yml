@@ -10,12 +10,11 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - run: echo "💡 The ${{ github.repository }} repository (${{ github.ref }} branch) has been cloned to the runner (${{ runner.os }}), triggeded by a ${{ github.event_name }} event."
+        uses: actions/checkout@v7
 
       - name: Add comment to PR
         id: loading_lighthouse_comment_to_pr
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           number: ${{ github.event.pull_request.number }}
@@ -25,7 +24,7 @@ jobs:
 
       - name: Add comment to PR
         id: loading_budget_comment_to_pr
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           number: ${{ github.event.pull_request.number }}
@@ -35,14 +34,17 @@ jobs:
 
       - name: Wait for the Netlify deploy preview to be ready
         id: wait_for_netlify
-        uses: jakepartusch/wait-for-netlify-action@v1.4
-        with:
-          site_name: annaburd
-          max_timeout: 180
+        env:
+          PREVIEW_URL: https://deploy-preview-${{ github.event.pull_request.number }}--annaburd.netlify.app/
+        run: |
+          curl --silent --show-error --fail --location --output /dev/null \
+            --max-time 10 --retry 60 --retry-delay 5 --retry-max-time 300 --retry-all-errors \
+            "$PREVIEW_URL"
+          echo "url=$PREVIEW_URL" >> "$GITHUB_OUTPUT"
 
       - name: Audit URLs using Lighthouse
         id: lighthouse_audit
-        uses: treosh/lighthouse-ci-action@v10
+        uses: treosh/lighthouse-ci-action@v13
         with:
           urls: |
             ${{ steps.wait_for_netlify.outputs.url }}
@@ -50,19 +52,23 @@ jobs:
             ${{ steps.wait_for_netlify.outputs.url }}ru/work/translator-app
 
           budgetPath: ".github/lighthouse/budget.json" # test performance budgets https://web.dev/articles/use-lighthouse-for-performance-budgets
-          uploadArtifacts: true # save results as an action artifacts
+          uploadArtifacts: true # save results as action artifacts
           temporaryPublicStorage: true # upload lighthouse report to the temporary storage
           runs: 2 # number of times to run Lighthouse
 
       - name: Format lighthouse results
         id: lighthouse_result
-        if: ${{ always() }}
-        uses: actions/github-script@v7
+        if: ${{ always() && steps.lighthouse_audit.outputs.manifest }}
+        uses: actions/github-script@v9
+        env:
+          LINKS: ${{ steps.lighthouse_audit.outputs.links }}
+          MANIFEST: ${{ steps.lighthouse_audit.outputs.manifest }}
+          PREVIEW_URL: ${{ steps.wait_for_netlify.outputs.url }}
         with:
           github-token: ${{secrets.GITHUB_TOKEN}}
           script: |
-            const links = ${{ steps.lighthouse_audit.outputs.links }};
-            const results = ${{ steps.lighthouse_audit.outputs.manifest }}.filter(result => result.isRepresentativeRun);
+            const links = JSON.parse(process.env.LINKS);
+            const results = JSON.parse(process.env.MANIFEST).filter(result => result.isRepresentativeRun);
 
             const score = res => res >= 90 ? '🟢' : res >= 50 ? '🟠' : '🔴';
 
@@ -93,7 +99,7 @@ jobs:
                     const url = result.url;
                     const summary = result.summary;
                     return `| 🌎 [${url.replace(
-                      "${{ steps.wait_for_netlify.outputs.url }}",
+                      process.env.PREVIEW_URL,
                       "/",
                     )}](${url}) <br /> ⚡️ [Lighthouse report](${
                       links[url]
@@ -106,8 +112,6 @@ jobs:
                   })
                   .join("\n");
 
-
-
             let output = '**Lighthouse Performance Results**\n\n';
             output += tableHeader + '\n';
             output += tableDivider + '\n';
@@ -117,12 +121,14 @@ jobs:
 
       - name: Format budget result
         id: budget_result
-        if: ${{ always() }}
-        uses: actions/github-script@v7
+        if: ${{ always() && steps.lighthouse_audit.outputs.assertionResults }}
+        uses: actions/github-script@v9
+        env:
+          ASSERTIONS: ${{ steps.lighthouse_audit.outputs.assertionResults }}
         with:
           github-token: ${{secrets.GITHUB_TOKEN}}
           script: |
-            const assertions = ${{ steps.lighthouse_audit.outputs.assertionResults }};
+            const assertions = JSON.parse(process.env.ASSERTIONS).filter(result => !result.passed);
             if (!assertions.length) {
               core.setOutput("comment", '✅ Budget met, nothing to see here');
             } else {
@@ -143,8 +149,8 @@ jobs:
 
       - name: Add Lighthouse results comment to PR
         id: lighthouse_comment_to_pr
-        if: ${{ always() }}
-        uses: marocchino/sticky-pull-request-comment@v1
+        if: ${{ always() && steps.lighthouse_result.outputs.comment }}
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           number: ${{ github.event.pull_request.number }}
@@ -154,8 +160,8 @@ jobs:
 
       - name: Add Budget results comment to PR
         id: budget_comment_to_pr
-        if: ${{ always() }}
-        uses: marocchino/sticky-pull-request-comment@v1
+        if: ${{ always() && steps.budget_result.outputs.comment }}
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           number: ${{ github.event.pull_request.number }}

@@ -5,7 +5,6 @@ import { Locale, Namespace, defaultLocale, locales } from "./i18n-config";
 
 function getOptions(lng = defaultLocale, ns = "defaultNS") {
   return {
-    // debug: true,
     supportedLngs: locales,
     fallbackLng: defaultLocale,
     lng,

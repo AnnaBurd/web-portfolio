@@ -20,7 +20,6 @@ import {
 
 function getOptions(lng = defaultLocale, ns = "defaultNS") {
   return {
-    // debug: true,
     supportedLngs: locales,
     fallbackLng: defaultLocale,
     lng,
@@ -58,7 +57,9 @@ export function useTranslation(
   ns?: Namespace,
   options?: UseTranslationOptions<undefined> | undefined,
 ) {
-  const _t = _useTranslationOriginal(ns, options);
+  // Pages in different languages are rendered at the same time and share one
+  // i18next instance, so each call names its language
+  const _t = _useTranslationOriginal(ns, { ...options, lng });
 
   // Get the reference to the i18next instance
   const i18n = _t.i18n;
@@ -69,11 +70,6 @@ export function useTranslation(
   const [activeLng, setActiveLng] = useState(
     runsOnServerSide ? "none" : i18n.resolvedLanguage, // if we are on the server side, we ignore the language detected by the i18n instance
   );
-
-  // If we are on the server side, we need to set the language on the i18next instance
-  if (runsOnServerSide && lng && i18n.resolvedLanguage !== lng) {
-    i18n.changeLanguage(lng);
-  }
 
   // If we are on the client side, we need to set the language on the i18next instance and on the cookies
 

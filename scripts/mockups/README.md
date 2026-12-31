@@ -1,8 +1,8 @@
 # Device mockups
 
-Screenshots a site at every device size and puts the screenshots into device
-frames. The frames are drawn in HTML and CSS in `devices.mjs`, so every mockup on
-the site looks the same. Needs Chrome installed.
+Screenshots a site at different device sizes and puts the screenshots into device
+frames. The frames are drawn in HTML and CSS in `devices.mjs`, so all mockups look
+the same. Needs Chrome installed. If the script does not find it, set `CHROME_PATH`.
 
 ```bash
 npm run mockups                   # list the names
@@ -15,10 +15,10 @@ npm run mockups -- --all          # build all
 Add an entry to `mockups.config.mjs`:
 
 ```js
-"hash-lab": {
+"my-project": {
   url: "https://example.com/",
   layout: "laptop-phone",
-  out: "public/images/work/web3-hash-lab/devices-mockup.webp",
+  out: "public/images/work/my-project/devices-mockup.webp",
 },
 ```
 
