@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Job Search Stats: privacy policy</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        background: #fff;
+        color: #231f20;
+        font: 17px/1.65 Roboto, "Segoe UI", Arial, sans-serif;
+        margin: 0;
+      }
+
+      main {
+        margin: 0 auto;
+        max-width: 680px;
+        padding: clamp(40px, 8vw, 88px) 24px 72px;
+      }
+
+      h1,
+      h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        line-height: 1.2;
+      }
+
+      h1 {
+        font-size: clamp(32px, 6vw, 46px);
+        margin: 0 0 12px;
+      }
+
+      h2 {
+        font-size: 25px;
+        margin: 44px 0 10px;
+      }
+
+      p,
+      ul {
+        margin: 0 0 14px;
+      }
+
+      ul {
+        padding-left: 22px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: #91cbed;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        background: #ffea82;
+      }
+
+      .date {
+        color: #5f5a5b;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Job Search Stats: privacy policy</h1>
+      <p class="date">Last updated: 2 January 2027</p>
+      <p>
+        Job Search Stats is a Chrome extension that I made for my own job search. It saves the jobs I
+        apply to in a Google Sheet and helps me draft cover letters. It has no server, no ads and no
+        analytics, and I don't receive any data from it.
+      </p>
+
+      <h2>What it uses from your Google account</h2>
+      <p>
+        The extension asks for one permission, <code>drive.file</code>. It gives access only to Sheets that
+        you choose in Google's file picker or that the extension creates. It can't see your other files.
+      </p>
+      <ul>
+        <li>It reads the connected tab to check its columns and to find jobs you already saved.</li>
+        <li>
+          When you press Save, it writes one row: date, job site, language, company, position, link, job
+          description, cover letter, missing skills and the employer's response.
+        </li>
+      </ul>
+
+      <h2>What stays in your browser</h2>
+      <ul>
+        <li>The Google access token is kept in memory and expires after about an hour.</li>
+        <li>
+          The ID and name of your Sheet and your AI settings are saved in Chrome. If Chrome sync is on, your
+          own Google account syncs them between your devices.
+        </li>
+        <li>Links to saved jobs and your OpenRouter key, if you add one, stay on this device.</li>
+      </ul>
+
+      <h2>When AI is used</h2>
+      <p>
+        AI drafts letters, compares a job with your CV and suggests CV changes when you press a button. It can
+        also check whether a job is remote when you open the panel. These requests contain the job details
+        shown in the panel. The ones you start with a button also contain the text of your CV and the
+        current letter, which may have been loaded from your Sheet.
+      </p>
+      <p>You choose where they go:</p>
+      <ul>
+        <li><strong>LM Studio</strong> runs on your own computer, so nothing is sent out.</li>
+        <li>
+          <strong>OpenRouter</strong> passes the request to an online model. Providers of free models may keep
+          the text or use it to train their models. See the
+          <a href="https://openrouter.ai/privacy">OpenRouter privacy policy</a>.
+        </li>
+      </ul>
+
+      <h2>Sharing</h2>
+      <p>
+        Data goes only to Google Sheets and to the AI service you choose. It is never sold or used for
+        advertising.
+      </p>
+
+      <h2>How to remove your data</h2>
+      <ul>
+        <li>Delete rows, or the whole Sheet, in Google Sheets.</li>
+        <li>
+          Remove access on your
+          <a href="https://myaccount.google.com/connections">Google account connections page</a>.
+        </li>
+        <li>Remove the extension from Chrome. This deletes its settings and the saved key.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <p>Write to me through the contacts on <a href="https://annaburd.me">annaburd.me</a>.</p>
+    </main>
+  </body>
+</html>
