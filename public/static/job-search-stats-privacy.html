@@ -76,13 +76,13 @@
       <p class="date">Last updated: 2 January 2027</p>
       <p>
         Job Search Stats is a Chrome extension that I made for my own job search. It saves the jobs I
-        apply to in a Google Sheet and helps me draft cover letters. It has no server, no ads and no
+        apply to in a Google Sheet, helps me draft cover letters and can send them by email. It has no server, no ads and no
         analytics, and I don't receive any data from it.
       </p>
 
       <h2>What it uses from your Google account</h2>
       <p>
-        The extension asks for one permission, <code>drive.file</code>. It gives access only to Sheets that
+        To work with a Sheet, the extension asks for the permission <code>drive.file</code>. It gives access only to Sheets that
         you choose in Google's file picker or that the extension creates. It can't see your other files.
       </p>
       <ul>
@@ -92,6 +92,11 @@
           description, cover letter, missing skills and the employer's response.
         </li>
       </ul>
+      <p>
+        If you connect Gmail, it also asks for <code>gmail.send</code> and your email address. It sends one
+        email, with your letter and your CV, when you press the send button. It can't read your mail. The
+        address is used to show which account sends.
+      </p>
 
       <h2>What stays in your browser</h2>
       <ul>
@@ -101,8 +106,12 @@
           own Google account syncs them between your devices.
         </li>
         <li>
+          Your Gmail address and a list of sent emails (job link, recipient, time) stay on this device, so the
+          same job is not emailed twice.
+        </li>
+        <li>
           Your CVs, letter settings, links to saved jobs and your AI keys, if you add them, stay on this
-          device. A CV is sent out only with the AI requests described below.
+          device. A CV is sent out only with the emails you send and the AI requests described below.
         </li>
       </ul>
 
@@ -132,7 +141,7 @@
 
       <h2>Sharing</h2>
       <p>
-        Data goes only to Google Sheets and to the AI service you choose. It is never sold or used for
+        Data goes only to Google Sheets, to the people you email and to the AI service you choose. It is never sold or used for
         advertising.
       </p>
 
